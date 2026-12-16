@@ -8,12 +8,14 @@ Live at [waraq.pdyq.fyi](https://waraq.pdyq.fyi) (Cloudflare Pages, planned).
 
 A single, fast, static page built with [Astro](https://astro.build):
 
-- **Hero** — “The mushaf, first.” with the Madani spread, entirely rendered in HTML/CSS.
-- **Sticky scroll tour** — a pinned phone stays in the middle of the viewport while six
-  feature beats scroll past it: the mushaf, ayah sheet, word-by-word grammar, tajweed,
-  recitation, and downloads. The phone UI is real markup, not screenshots.
-- **Four themes** — Daylight, Sunset, Evening and Midnight, switchable live on a two-page
-  reader preview.
+- **Hero** — “The mushaf, first.” with a CSS-rendered Madani spread and floating feature chips.
+- **Sticky phone tour** — a pinned phone stays vertically centred while six feature steps scroll
+  past it. The screens inside the phone are **real Waraq app screenshots** (captured from the
+  Android app on an emulator), not mock UI. The phone frame, dynamic island and `9:41` status
+  bar are CSS around those screenshots.
+- **Website themes** — four themes switchable from **icon-only buttons in the navbar**:
+  Daylight, Sunset, Evening and Midnight. The choice applies to the whole site and is
+  remembered in `localStorage`.
 - **Bento** — search, landscape spread, bookmarks, Content Sync, bilingual UI, copy/share,
   and open source/privacy.
 - **Quran 17:9 band**, **Download** cards for Android and iOS, **FAQ**, and a credits footer.
@@ -40,43 +42,97 @@ public/
   og.png                 social share image (1200×630)
   pattern.svg            eight-point star lattice
   robots.txt, sitemap.xml, _headers
+  screens/               real app screenshots used in the phone frame
+    page.webp, ayah.webp, words.webp, tajweed.webp, player.webp, downloads.webp
 src/
-  layouts/Base.astro     document head, fonts, meta
-  pages/index.astro      page content, step data, theme data
+  layouts/Base.astro     document head, fonts, meta, theme init script
+  pages/index.astro      page content, tour steps
   components/
-    Phone.astro          the six phone screens used in the sticky tour
-    QuranPage.astro      reusable Mushaf page (Al-Fatiha + start of Al-Baqarah)
-    ThemeGlyph.astro     sun, sunset, moon-horizon and moon glyphs
+    Phone.astro          phone frame + six screenshot screens + fake status bar
+    QuranPage.astro      reusable Mushaf page artwork (hero)
+    ThemeGlyph.astro     sun, sunset, moon-horizon and moon icons
     Logo.astro, Icon.astro
-  scripts/site.ts        nav, reveals, sticky story sync, theme switcher
+  scripts/site.ts        nav, reveals, sticky tour observer, theme switcher
   styles/
     global.css           imports the partials below
-    base.css             tokens, reset, buttons, nav, hero
-    story.css            story intro, sticky stage, step copy
-    themes.css           four-theme live preview
+    base.css             theme tokens, reset, buttons, nav, hero
+    story.css            story intro, 3-column sticky tour, progress rail
     bento.css            feature grid
-    lower.css            verse band, download, FAQ, footer, reveal
-    responsive.css       breakpoints and reduced motion
-    phone.css            Mushaf page + phone frame + all six phone screens
+    lower.css            verse band, download, FAQ, footer
+    responsive.css       breakpoints, mobile tour, reduced motion
+    phone.css            Mushaf hero artwork + phone frame + screenshot crossfade
 ```
 
 ## How the sticky tour works
 
-The story is a CSS grid where the stage and the steps share one cell:
+The tour is a real three-column CSS grid inside a tall section (445vh on desktop):
 
-- `.story-stage` is `position: sticky; top: 0; height: 100svh`, so the phone stays put.
-- `.story-step` elements are each `100svh` tall and scroll normally in the same grid cell.
-- `src/scripts/site.ts` picks the step nearest the viewport centre on scroll (rAF-throttled)
-  and sets `data-step` on the stage and `data-screen` on the phone. CSS transitions then swap
-  the phone screen and stage atmosphere.
-- On screens up to 960px the phone sits at the top of the stage and each step’s copy rises
-  from the bottom as a frosted card.
-- Without JavaScript the stage is hidden and the steps become a normal stacked feature list.
+- `.tour-grid` is `grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`.
+- Six `.tour-step` blocks are placed in rows 1–6, alternating `grid-column: 1` (left) and
+  `grid-column: 3` (right), each with `min-height: 65vh`.
+- `.tour-center` is the middle column and spans all seven rows (six steps + a 55vh
+  `.tour-end` buffer that lets the phone stay pinned until the final step is centred).
+- `.tour-sticky` uses `position: sticky; top: 50%; transform: translateY(-50%)`, so the
+  phone stays fixed at the vertical centre while the page scrolls.
+- `src/scripts/site.ts` observes the steps with `IntersectionObserver` and
+  `rootMargin: '-45% 0px -45% 0px'`. The active block gets `opacity: 1`; inactive blocks
+  sit at `opacity: 0.28`. The observer sets `data-step` on the tour (which drives the accent
+  colour) and `data-screen` on the phone (which crossfades/slides the matching screenshot).
+- The vertical dots + `01 / 06` counter beside the phone are clickable; clicking a step block
+  also smooth-scrolls to that step. Clicking step 1 clamps to the top of the tour.
+- Once the last step has been passed, the sticky phone unpins and scrolls up with the section.
+- On screens up to 768px, `.tour-grid` becomes a single column. `.tour-center` is the sticky
+  element (pinned at `top: 0`, with the phone starting below the navbar) and the step cards
+  flow underneath it with a paper fade. The observer band moves to `-66% 0px -12% 0px` so the
+  active step is the card visible below the pinned phone, and scroll-to-step centers cards at
+  77% of the viewport.
+- No ancestor of the sticky element uses `overflow: hidden`; the page uses
+  `overflow-x: clip` on `body` instead.
+- Without JavaScript the steps are a normal stacked list and the phone column stays hidden.
 - `prefers-reduced-motion` disables smooth scrolling and animation.
 
-To add or edit a beat, update the `steps` array in `src/pages/index.astro` (label, title,
-body, bullets, Arabic watermark word) and add a matching `.screen[data-screen="N"]` in
-`Phone.astro` with the corresponding CSS in `phone.css`.
+To edit a beat, update the `steps` array in `src/pages/index.astro` and, if needed, reorder
+the matching entries in `Phone.astro` / `public/screens/`.
+
+## The four website themes
+
+The theme is stored as `data-theme` on `<html>`: `paper`, `sepia`, `evening` or `night`.
+An inline script in `Base.astro` applies the saved theme from
+`localStorage['waraq-theme']` before first paint.
+
+| Navbar icon | `data-theme` | App equivalent | Site paper | Site ink | Accent |
+| --- | --- | --- | --- | --- | --- |
+| Sun | `paper` | Daylight | `#fbf7ee` | `#18231e` | deep green `#0b2e24` |
+| Sunset | `sepia` | Sunset | `#f4ecd8` | `#3b2f22` | brown `#6d4120` |
+| Moon horizon | `evening` | Evening | `#17110c` | `#eadfc8` | gold `#d6b46a` |
+| Moon | `night` | Midnight (OLED) | `#000000` | `#ece9e1` | muted gold `#c9b27c` |
+
+All colour tokens live at the top of `src/styles/base.css`. The Deep/Footer/Android sections
+use separate `--deep*` tokens so they stay dark in every theme. The icons are the same
+glyphs as the app (`ThemeGlyph.astro` mirrors `lib/app/theme_glyph.dart`). The navbar buttons
+are icon-only, with `aria-label` and `title` for accessibility; arrow keys cycle the group.
+
+The real app screenshots in the phone remain Daylight captures (the emulator was running the
+app in its Daylight theme). When other captures are available, add them under
+`public/screens/` and swap the `src` in `Phone.astro`.
+
+## Replacing app screenshots
+
+`public/screens/*.webp` are 900×1950 crops of Android emulator captures from Waraq 0.1.1:
+
+- the Android status-bar strip was painted over so the website's fake `9:41` status bar is
+  the only one visible;
+- the bottom Android gesture bar was cropped out;
+- the original 1080×2400 captures are kept out of the repo.
+
+Source screens, in order: clean Al-Fatiha mushaf, ayah sheet (translation + tafsir),
+word-by-word sheet, tajweed-coloured mushaf, recitation player sheet, and Downloads
+(Translation tab). The phone screen aspect ratio is `290 / 630`, which matches the 900×1950
+crops closely; images use `object-fit: cover; object-position: center top`.
+
+To recapture: run the Android build on an emulator, use `adb exec-out screencap -p > file.png`
+at each screen, apply the same crop, and replace the files. Keep the 900×1950 size so the
+phone frame doesn't shift.
 
 ## Updating links and version copy
 
@@ -89,26 +145,8 @@ const issues = `${repo}/issues`;
 const privacy = 'https://waraq-qf.pdyq.fyi/privacy';
 ```
 
-The download buttons currently point at the GitHub Releases page so they keep working as
-new betas are tagged. When `v0.1.1-beta` (or a later release) is published, they can be
-switched to direct asset URLs if desired.
-
-The `v0.1.1 beta` label lives in the hero badge; update it when the version changes.
-
-## Four themes
-
-Colors mirror the app’s mushaf palettes:
-
-| Option | App theme | Page paper | Ink |
-| --- | --- | --- | --- |
-| Daylight | Paper | `#FFFDF7` | `#231F20` |
-| Sunset | Sepia | `#F4ECD8` | `#3B2F22` |
-| Evening | Evening | `#211A12` | `#EADFC8` |
-| Midnight | Night (OLED) | `#000000` | `#ECE9E1` |
-
-The theme block sets its own preview variables under `.themes[data-theme='…']` in
-`src/styles/themes.css`. Glyphs and palette values match `lib/app/theme.dart` and
-`lib/app/theme_glyph.dart` in the app repo.
+The download buttons point at the GitHub Releases page so they keep working as new betas are
+tagged. The `v0.1.1 beta` label lives in the hero badge.
 
 ## Deploy (Cloudflare Pages)
 
@@ -119,21 +157,16 @@ The theme block sets its own preview variables under `.themes[data-theme='…']`
 - **Custom domain:** `waraq.pdyq.fyi`
 
 `public/_headers` sets basic security headers and long-lived caching for hashed assets.
-`astro.config.mjs` sets `site: 'https://waraq.pdyq.fyi'`, which is used for social meta
-tags in `Base.astro`.
+`astro.config.mjs` sets `site: 'https://waraq.pdyq.fyi'`, used for social meta tags.
 
 ## Licenses and credits
 
 - Site code: MIT — see `LICENSE`.
 - Inter, Newsreader, Amiri and Amiri Quran: SIL Open Font License 1.1, self-hosted via
   `@fontsource`.
-- Quran text samples are from the Quran Foundation Content API; ayah excerpts used in the
-  mockups are Al-Fatiha 1:1–7, Al-Baqarah 2:1–5 and 2:255.
-- Mushaf artwork, names and marks belong to the Waraq app. The app itself is GPL-3.0;
-  content and data credits are listed in the site footer and in the app repo’s `README.md`:
-  Quran Foundation, KFGQPC Madani mushaf via Quran Engine (CC BY 4.0), DigitalKhatt letter
-  layers (MIT), and Quranic Arabic Corpus morphology (GPL-3.0, © Kais Dukes).
-
-The phone mockups are illustrative. Values used in the mockups (downloads at 64%, audio at
-1:42 / 4:08, etc.) are static demo content and can be updated in
-`src/components/Phone.astro`.
+- App screenshots: from the Waraq app (GPL-3.0). Quran text shown in them is from the app's
+  bundled Madani mushaf / Quran Foundation content; credits are listed in the site footer
+  and in the app repo's `README.md`: Quran Foundation, KFGQPC Madani mushaf via Quran Engine
+  (CC BY 4.0), DigitalKhatt letter layers (MIT), and Quranic Arabic Corpus morphology
+  (GPL-3.0, © Kais Dukes).
+- Hero Quran artwork uses ayah excerpts Al-Fatiha 1:1–7, Al-Baqarah 2:1–5 and 2:255.

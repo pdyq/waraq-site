@@ -33,6 +33,9 @@ document.addEventListener('click', (event) => {
   closeMenu();
 });
 
+window.addEventListener('scroll', onNavScroll, { passive: true });
+onNavScroll();
+
 /* ---------- Reveal on scroll ---------- */
 const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
 
@@ -53,125 +56,177 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
-/* ---------- Sticky story ---------- */
-const story = document.getElementById('story-tour');
-const stage = document.getElementById('story-stage');
-const storySteps = Array.from(document.querySelectorAll<HTMLElement>('.story-step'));
-const phone = document.getElementById('showcase-phone');
-const storyIndex = document.getElementById('story-index');
-const storyProgress = document.getElementById('story-progress');
-const stageWord = document.getElementById('stage-word');
-const stageHint = document.getElementById('stage-hint');
-const storyDots = Array.from(document.querySelectorAll<HTMLButtonElement>('#story-dots button'));
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+/* ---------- Website themes ---------- */
+const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
+const themeSwitch = document.getElementById('theme-switch');
+const themeMetaColors: Record<string, string> = {
+  paper: '#fbf7ee',
+  sepia: '#f4ecd8',
+  evening: '#17110c',
+  night: '#000000',
+};
 
-let activeStep = -1;
-let storyTicking = false;
+const applyTheme = (theme: string, persist = true) => {
+  if (!(theme in themeMetaColors)) theme = 'paper';
+  document.documentElement.dataset.theme = theme;
 
-const setActiveStep = (index: number) => {
-  if (index === activeStep || !stage) return;
-  activeStep = index;
-
-  stage.dataset.step = String(index);
-  if (phone) phone.dataset.screen = String(index);
-
-  storySteps.forEach((step, i) => {
-    step.classList.toggle('is-active', i === index);
+  themeButtons.forEach((button) => {
+    const selected = button.dataset.themeChoice === theme;
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
 
-  storyDots.forEach((dot, i) => {
-    dot.classList.toggle('is-active', i === index);
-    dot.setAttribute('aria-pressed', String(i === index));
-  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', themeMetaColors[theme]);
 
-  if (storyIndex) storyIndex.textContent = String(index + 1).padStart(2, '0');
-  if (storyProgress) storyProgress.style.width = `${((index + 1) / storySteps.length) * 100}%`;
-  if (stageWord) stageWord.textContent = storySteps[index]?.dataset.word ?? '';
-  if (stageHint) {
-    stageHint.textContent = index === storySteps.length - 1 ? 'End of the tour' : 'Keep scrolling';
+  if (persist) {
+    try {
+      localStorage.setItem('waraq-theme', theme);
+    } catch {
+      /* private mode or blocked storage */
+    }
   }
 };
 
-const updateStory = () => {
-  storyTicking = false;
-  if (!storySteps.length || !story) return;
-
-  const viewportMid = window.innerHeight / 2;
-  let best = 0;
-  let bestDistance = Number.POSITIVE_INFINITY;
-
-  storySteps.forEach((step, i) => {
-    const rect = step.getBoundingClientRect();
-    const distance = Math.abs(rect.top + rect.height / 2 - viewportMid);
-    if (distance < bestDistance) {
-      bestDistance = distance;
-      best = i;
-    }
-  });
-
-  setActiveStep(best);
-};
-
-const requestStoryUpdate = () => {
-  if (storyTicking) return;
-  storyTicking = true;
-  window.requestAnimationFrame(updateStory);
-};
-
-window.addEventListener(
-  'scroll',
-  () => {
-    onNavScroll();
-    requestStoryUpdate();
-  },
-  { passive: true },
-);
-
-window.addEventListener('resize', requestStoryUpdate, { passive: true });
-window.addEventListener('load', () => {
-  onNavScroll();
-  updateStory();
+themeButtons.forEach((button) => {
+  button.addEventListener('click', () => applyTheme(button.dataset.themeChoice ?? 'paper'));
 });
 
-storyDots.forEach((dot) => {
-  dot.addEventListener('click', () => {
-    const index = Number(dot.dataset.step ?? 0);
-    const step = storySteps[index];
-    if (!step) return;
+themeSwitch?.addEventListener('keydown', (event) => {
+  const key = (event as KeyboardEvent).key;
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown') return;
+  event.preventDefault();
+  const current = Math.max(
+    0,
+    themeButtons.findIndex((button) => button.dataset.themeChoice === document.documentElement.dataset.theme),
+  );
+  const delta = key === 'ArrowRight' || key === 'ArrowDown' ? 1 : -1;
+  const next = (current + delta + themeButtons.length) % themeButtons.length;
+  applyTheme(themeButtons[next].dataset.themeChoice ?? 'paper');
+  themeButtons[next].focus();
+});
 
-    const top = window.scrollY + step.getBoundingClientRect().top;
-    window.scrollTo({
-      top,
-      behavior: reduceMotion.matches ? 'auto' : 'smooth',
-    });
+applyTheme(document.documentElement.dataset.theme ?? 'paper', false);
+
+/* ---------- Sticky phone tour ---------- */
+const tour = document.getElementById('tour');
+const tourGrid = document.getElementById('tour-grid');
+const tourSteps = Array.from(document.querySelectorAll<HTMLElement>('.tour-step'));
+const tourDots = Array.from(document.querySelectorAll<HTMLButtonElement>('.tour-dot'));
+const tourCount = document.getElementById('tour-count');
+const phone = document.getElementById('showcase-phone');
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let activeStep = -1;
+let tourObserver: IntersectionObserver | null = null;
+const visibleSteps = new Set<number>();
+
+const isMobileTour = () => window.innerWidth <= 768;
+
+const setActiveStep = (index: number) => {
+  if (index === activeStep || !tour || index < 0 || index >= tourSteps.length) return;
+  activeStep = index;
+
+  tour.dataset.step = String(index);
+  if (phone) phone.dataset.screen = String(index);
+
+  tourSteps.forEach((step, i) => {
+    const active = i === index;
+    step.classList.toggle('is-active', active);
+    const hit = step.querySelector<HTMLButtonElement>('.tour-step-hit');
+    if (hit) hit.setAttribute('aria-current', active ? 'step' : 'false');
   });
+
+  tourDots.forEach((dot, i) => {
+    const active = i === index;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-current', active ? 'step' : 'false');
+  });
+
+  if (tourCount) {
+    tourCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tourSteps.length).padStart(2, '0')}`;
+  }
+};
+
+const getTourBandCenter = () => window.innerHeight * (isMobileTour() ? 0.77 : 0.5);
+
+const getTourRootMargin = () =>
+  isMobileTour() ? '-66% 0px -12% 0px' : '-45% 0px -45% 0px';
+
+const pickVisibleStep = () => {
+  if (!visibleSteps.size) return;
+  const target = getTourBandCenter();
+  let best = -1;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  visibleSteps.forEach((index) => {
+    const rect = tourSteps[index].getBoundingClientRect();
+    const center = rect.top + rect.height / 2;
+    const distance = Math.abs(center - target);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = index;
+    }
+  });
+  if (best >= 0) setActiveStep(best);
+};
+
+const setupTourObserver = () => {
+  if (!tour || !tourGrid || !tourSteps.length) return;
+  tourObserver?.disconnect();
+  visibleSteps.clear();
+
+  if (!('IntersectionObserver' in window)) {
+    setActiveStep(0);
+    return;
+  }
+
+  tourObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = Number((entry.target as HTMLElement).dataset.step);
+        if (entry.isIntersecting) visibleSteps.add(index);
+        else visibleSteps.delete(index);
+      });
+      pickVisibleStep();
+    },
+    { root: null, rootMargin: getTourRootMargin(), threshold: 0 },
+  );
+
+  tourSteps.forEach((step) => tourObserver?.observe(step));
+};
+
+const scrollToStep = (index: number) => {
+  const step = tourSteps[index];
+  if (!step) return;
+  const rect = step.getBoundingClientRect();
+  const targetCenter = getTourBandCenter();
+  const tourTop = tour ? window.scrollY + tour.getBoundingClientRect().top : 0;
+  const top = Math.max(tourTop, window.scrollY + rect.top + rect.height / 2 - targetCenter);
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: reduceMotionQuery.matches ? 'auto' : 'smooth',
+  });
+};
+
+tourDots.forEach((dot) => {
+  dot.addEventListener('click', () => scrollToStep(Number(dot.dataset.stepTarget ?? 0)));
+});
+
+tourSteps.forEach((step) => {
+  step.querySelector<HTMLButtonElement>('.tour-step-hit')?.addEventListener('click', () => {
+    scrollToStep(Number(step.dataset.step ?? 0));
+  });
+});
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  window.clearTimeout(resizeTimer);
+  resizeTimer = window.setTimeout(() => {
+    setupTourObserver();
+    activeStep = -1;
+    pickVisibleStep();
+  }, 150);
 });
 
 setActiveStep(0);
-onNavScroll();
-updateStory();
-
-/* ---------- Four themes ---------- */
-const themes = document.getElementById('themes');
-const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-option]'));
-const frameThemeName = document.getElementById('frame-theme-name');
-const frameDesc = document.getElementById('frame-desc');
-
-const selectTheme = (button: HTMLButtonElement) => {
-  const theme = button.dataset.themeOption;
-  if (!themes || !theme) return;
-
-  themes.dataset.theme = theme;
-  themeButtons.forEach((item) => {
-    const selected = item === button;
-    item.classList.toggle('is-active', selected);
-    item.setAttribute('aria-pressed', String(selected));
-  });
-
-  if (frameThemeName) frameThemeName.textContent = button.dataset.themeName ?? '';
-  if (frameDesc) frameDesc.textContent = button.dataset.themeDesc ?? '';
-};
-
-themeButtons.forEach((button) => {
-  button.addEventListener('click', () => selectTheme(button));
-});
+setupTourObserver();

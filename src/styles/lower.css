@@ -3,7 +3,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(64px, 8vw, 96px) 0;
-  background: var(--green-3);
+  background: var(--deep-3);
   color: var(--cream);
   text-align: center;
 }
@@ -50,7 +50,7 @@
 /* ---------- Download ---------- */
 .download {
   padding: clamp(84px, 9vw, 116px) 0;
-  background: linear-gradient(180deg, var(--paper) 0%, #f4eddf 100%);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
 }
 
 .download-head {
@@ -75,7 +75,7 @@
 }
 
 .download-card--android {
-  background: radial-gradient(130% 130% at 100% 0%, #175743 0%, var(--green) 45%, var(--green-3) 100%);
+  background: radial-gradient(130% 130% at 100% 0%, var(--deep-2) 0%, var(--deep) 45%, var(--deep-3) 100%);
   color: var(--cream);
   box-shadow: 0 32px 64px -36px rgba(7, 31, 25, 0.65);
 }
@@ -120,7 +120,7 @@
 .platform-icon--dark {
   border-color: var(--line);
   background: var(--paper-2);
-  color: var(--green);
+  color: var(--accent);
 }
 
 .platform-pill {
@@ -301,14 +301,14 @@
   flex-shrink: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  color: var(--green);
+  color: var(--accent);
   transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .faq-list details[open] .faq-icon {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--cream);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
   transform: rotate(180deg);
 }
 
@@ -321,9 +321,9 @@
 }
 
 .faq-answer a {
-  color: var(--green);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(11, 46, 36, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--accent) 38%, transparent);
   text-underline-offset: 3px;
 }
 
@@ -332,7 +332,7 @@
   position: relative;
   overflow: hidden;
   padding: 74px 0 28px;
-  background: var(--green-3);
+  background: var(--deep-3);
   color: var(--cream);
 }
 

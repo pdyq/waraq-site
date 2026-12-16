@@ -340,7 +340,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--green);
+  color: var(--accent);
 }
 
 .sync-info {
@@ -378,8 +378,8 @@
 }
 
 .sync-pills .on {
-  background: var(--green);
-  color: var(--cream);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* languages */
@@ -422,9 +422,9 @@
 }
 
 .lang-orb--ar {
-  border-color: var(--green);
-  background: var(--green);
-  color: var(--cream);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .lang-orb--ar span {
@@ -433,7 +433,8 @@
 }
 
 .lang-orb--ar small {
-  color: rgba(248, 241, 223, 0.7);
+  color: inherit;
+  opacity: 0.68;
 }
 
 .lang-swap {
@@ -519,9 +520,9 @@
 }
 
 .share-options .on {
-  border-color: rgba(154, 123, 31, 0.45);
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
   background: var(--gold-soft);
-  color: #6f5414;
+  color: var(--ink);
 }
 
 .share-buttons {
@@ -537,8 +538,8 @@
   gap: 4px;
   padding: 6px;
   border-radius: 8px;
-  background: var(--green);
-  color: var(--cream);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 9px;
   font-weight: 600;
 }
@@ -556,7 +557,7 @@
   align-items: center;
   gap: 28px;
   border-color: rgba(255, 255, 255, 0.08);
-  background: radial-gradient(120% 150% at 100% 0%, #175743 0%, var(--green) 48%, var(--green-3) 100%);
+  background: radial-gradient(120% 150% at 100% 0%, var(--deep-2) 0%, var(--deep) 48%, var(--deep-3) 100%);
   color: var(--cream);
 }
 

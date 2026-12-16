@@ -15,107 +15,47 @@ const steps = [
   {
     label: 'The page',
     side: 'left',
-    word: 'اِقْرَأْ',
-    title: 'Open. And it’s just the page.',
-    body: 'Waraq opens straight onto the KFGQPC Madani mushaf — no feed, no dashboard, no noise. One tap brings the controls back; another lets them disappear.',
-    bullets: [
-      'KFGQPC Madani mushaf in crisp vector, Hafs',
-      'Jump by surah, juz, page or ayah',
-      'Single page in portrait, two-page spread in landscape',
-    ],
+    title: 'The mushaf, first.',
+    body: 'Waraq opens straight onto the KFGQPC Madani mushaf. No feed, no dashboard, no noise — just Al-Fatiha and a page that feels like paper.',
   },
   {
     label: 'Ayah sheet',
     side: 'right',
-    word: 'آيَة',
     title: 'Hold an ayah. Everything opens.',
-    body: 'Long-press any ayah for translation and tafsir without leaving the page. Swipe between neighbours; double-tap for word-by-word.',
-    bullets: [
-      'Translation in Saheeh International',
-      'Tafsir in Arabic and English',
-      'Copy, share, bookmark or play — without losing your place',
-    ],
+    body: 'Long-press any ayah for translation and tafsir without leaving the page. Play it, copy it, share it or keep it — then swipe on to the next.',
   },
   {
     label: 'Word by word',
     side: 'left',
-    word: 'كَلِمَة',
     title: 'Every word, unpacked.',
-    body: 'Move through the ayah word by word: Arabic, transliteration, meaning, and the morphology behind it from the Quranic Arabic Corpus.',
-    bullets: [
-      'Word-by-word in several languages',
-      'Grammar labels from QAC morphology',
-      'Highlighted word held in context across the ayah',
-    ],
+    body: 'Double-tap the ayah to move through it word by word: Arabic, transliteration, meaning, and the grammar behind it from the Quranic Arabic Corpus.',
   },
   {
     label: 'Tajweed',
     side: 'right',
-    word: 'تَجْوِيد',
     title: 'Tajweed, made visible.',
-    body: 'Colour-coded rules right on the mushaf and inside the ayah sheet. Turn them on when you want to study; off when you simply want to read.',
-    bullets: [
-      'Nine rule groups, tuned for paper and dark themes',
-      'Master and page-level toggles',
-      'Built-in colour guide in one tap',
-    ],
+    body: 'Colour-coded rules right on the mushaf and in the ayah sheet. Turn them on to study, off to simply read — the colour guide is always a tap away.',
   },
   {
     label: 'Recitation',
     side: 'left',
-    word: 'تَرْتِيل',
     title: 'Recite with the page.',
-    body: 'Play a whole surah, a range, or a single ayah. The page follows the reciter, line by line, while the lock screen keeps the controls close.',
-    bullets: [
-      'A choice of reciters, verse-by-verse follow',
-      'Background playback and lock-screen controls',
-      'Resumes exactly where you paused',
-    ],
+    body: 'Play the surah and the mushaf follows the reciter, word by word. A range, lock-screen controls and background playback are all built in.',
   },
   {
     label: 'Offline',
     side: 'right',
-    word: 'اِحْفَظ',
     title: 'Take it offline.',
-    body: 'Keep translations, tafsir and recitations on your device. Content Sync quietly refreshes what you have chosen, as often as you like.',
-    bullets: [
-      'Download by surah or in bulk, delete anytime',
-      'One place for translation, tafsir and audio',
-      'Auto-sync daily, weekly, monthly — or never',
-    ],
+    body: 'Keep translations, tafsir and recitations on your device. Content Sync quietly refreshes what you have chosen — weekly by default, or whenever you like.',
   },
 ];
 
 const themeOptions = [
-  {
-    id: 'paper',
-    name: 'Daylight',
-    glyph: 'sun',
-    desc: 'Warm paper and ink. Made for long reading in good light.',
-    hint: 'Warm paper · default',
-  },
-  {
-    id: 'sepia',
-    name: 'Sunset',
-    glyph: 'sunset',
-    desc: 'Soft sepia. Easier on the eyes when the room turns golden.',
-    hint: 'Soft sepia · low glare',
-  },
-  {
-    id: 'evening',
-    name: 'Evening',
-    glyph: 'moon-horizon',
-    desc: 'Dark sepia. Low light without losing the warmth of the page.',
-    hint: 'Dark sepia · warm night',
-  },
-  {
-    id: 'night',
-    name: 'Midnight',
-    glyph: 'moon',
-    desc: 'True black OLED. The page recedes; the words stay.',
-    hint: 'True black · OLED',
-  },
-];
+  { id: 'paper', name: 'Daylight', glyph: 'sun' },
+  { id: 'sepia', name: 'Sunset', glyph: 'sunset' },
+  { id: 'evening', name: 'Evening', glyph: 'moon-horizon' },
+  { id: 'night', name: 'Midnight', glyph: 'moon' },
+] as const;
 ---
 
 <Base>
@@ -124,12 +64,25 @@ const themeOptions = [
       <Logo />
       <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="#story">The story</a>
-        <a href="#themes">Themes</a>
         <a href="#features">Features</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
+        <div class="theme-switch" id="theme-switch" role="group" aria-label="Website theme">
+          {themeOptions.map((option, i) => (
+            <button
+              type="button"
+              class:list={['theme-btn', { 'is-active': i === 0 }]}
+              data-theme-choice={option.id}
+              aria-label={`${option.name} theme`}
+              title={option.name}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <ThemeGlyph name={option.glyph} />
+            </button>
+          ))}
+        </div>
         <a class="nav-github" href={repo} target="_blank" rel="noopener" aria-label="Waraq on GitHub">
           <Icon name="github" size={19} />
         </a>
@@ -216,120 +169,55 @@ const themeOptions = [
       <div class="wrap story-intro-inner reveal">
         <span class="eyebrow">The reading experience</span>
         <h2>Less app. <em>More mushaf.</em></h2>
-        <p>Keep scrolling. The phone stays with you while the page makes room for whatever you need next.</p>
+        <p>Keep scrolling. The phone stays with you while each part of Waraq comes into focus.</p>
       </div>
     </section>
 
-    <section class="story" id="story-tour" aria-label="A tour of Waraq">
-      <div class="story-stage" id="story-stage" data-step="0">
-        <div class="stage-bg" aria-hidden="true">
-          <span class="stage-orb"></span>
-          <span class="stage-pattern"></span>
-          <span class="stage-word" id="stage-word" lang="ar" dir="rtl">اِقْرَأْ</span>
-        </div>
-        <div class="wrap stage-top">
-          <span class="stage-kicker"><i></i> A tour of Waraq</span>
-          <div class="stage-progress" aria-hidden="true">
-            <span id="story-index">01</span>
-            <span class="stage-track"><i id="story-progress"></i></span>
-            <span>06</span>
-          </div>
-        </div>
-
-        <div class="stage-phone">
-          <div class="stage-phone-aura" aria-hidden="true"></div>
-          <Phone />
-        </div>
-
-        <div class="wrap stage-foot">
-          <span class="stage-hint" id="stage-hint">Keep scrolling</span>
-          <div class="stage-dots" id="story-dots" aria-hidden="true">
-            {steps.map((_, i) => <button type="button" data-step={i} aria-label={`Go to step ${i + 1}`} class={i === 0 ? 'is-active' : ''}></button>)}
-          </div>
-        </div>
-      </div>
-
-      <div class="story-steps" id="story-steps">
-        {steps.map((step, i) => (
-          <article class:list={['story-step', { 'is-active': i === 0 }]} data-step={i} data-side={step.side} data-word={step.word}>
-            <div class="step-card">
-              <div class="step-meta">
-                <span class="step-num">0{i + 1}</span>
-                <span class="step-rule"></span>
-                <span class="step-label">{step.label}</span>
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-              <ul class="step-list">
-                {step.bullets.map((bullet) => (
-                  <li><span class="step-check"><Icon name="check" size={12} /></span>{bullet}</li>
+    <section class="tour" id="tour" data-step="0" aria-label="A tour of Waraq">
+      <div class="tour-grid" id="tour-grid">
+        <div class="tour-center">
+          <div class="tour-sticky">
+            <div class="tour-aura" aria-hidden="true"></div>
+            <Phone />
+            <div class="tour-rail" role="group" aria-label="Tour progress">
+              <div class="tour-dots" id="tour-dots">
+                {steps.map((step, i) => (
+                  <button
+                    type="button"
+                    class:list={['tour-dot', { 'is-active': i === 0 }]}
+                    data-step-target={i}
+                    aria-label={`Step ${i + 1}: ${step.label}`}
+                    aria-current={i === 0 ? 'step' : 'false'}
+                  ></button>
                 ))}
-              </ul>
+              </div>
+              <span class="tour-count" id="tour-count">01 / 06</span>
+            </div>
+          </div>
+        </div>
+
+        {steps.map((step, i) => (
+          <article
+            class:list={['tour-step', { 'is-active': i === 0 }]}
+            data-step={i}
+            data-side={step.side}
+            style={`grid-row: ${i + 1};`}
+            aria-labelledby={`tour-title-${i}`}
+          >
+            <div class="tour-step-card">
+              <span class="tour-step-label"><i>0{i + 1}</i><span>{step.label}</span></span>
+              <h3 id={`tour-title-${i}`}>{step.title}</h3>
+              <p>{step.body}</p>
+              <button
+                class="tour-step-hit"
+                type="button"
+                data-step-target={i}
+                aria-label={`Scroll to step ${i + 1}: ${step.label}`}
+              ></button>
             </div>
           </article>
         ))}
-      </div>
-    </section>
-
-    <section class="themes" id="themes" data-theme="paper">
-      <div class="themes-pattern" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="themes-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--light">Four themes</span>
-            <h2>One page.<br /><em>Four kinds of light.</em></h2>
-          </div>
-          <p>From warm daylight paper to true-black OLED for midnight reading. Same mushaf, same careful ink — choose the light that suits the hour.</p>
-        </div>
-
-        <div class="themes-grid">
-          <div class="theme-controls reveal" role="group" aria-label="Choose a reading theme">
-            {themeOptions.map((option, i) => (
-              <button
-                type="button"
-                class:list={['theme-option', `theme-option--${option.id}`, { 'is-active': i === 0 }]}
-                data-theme-option={option.id}
-                data-theme-name={option.name}
-                data-theme-desc={option.desc}
-                aria-pressed={i === 0 ? 'true' : 'false'}
-              >
-                <span class="theme-glyph"><ThemeGlyph name={option.glyph} /></span>
-                <span class="theme-text">
-                  <strong>{option.name}</strong>
-                  <small>{option.hint}</small>
-                </span>
-                <span class="theme-swatch" aria-hidden="true"><i></i><i></i></span>
-              </button>
-            ))}
-            <div class="theme-quote">
-              <span class="quote-mark">“</span>
-              <p>The colour lives on the page. Chrome stays quiet, legible, and out of the way.</p>
-            </div>
-          </div>
-
-          <div class="theme-frame reveal">
-            <div class="frame-bar">
-              <div class="frame-loc"><span class="frame-dot"></span><span>Al-Fatiha · Juz 1</span></div>
-              <div class="frame-mode">
-                <span class="frame-glyph">
-                  <span data-glyph="paper"><ThemeGlyph name="sun" /></span>
-                  <span data-glyph="sepia"><ThemeGlyph name="sunset" /></span>
-                  <span data-glyph="evening"><ThemeGlyph name="moon-horizon" /></span>
-                  <span data-glyph="night"><ThemeGlyph name="moon" /></span>
-                </span>
-                <span id="frame-theme-name">Daylight</span>
-              </div>
-            </div>
-            <div class="spread">
-              <div class="spread-page"><QuranPage page={1} compact /></div>
-              <div class="spread-page"><QuranPage page={2} /></div>
-            </div>
-            <div class="frame-foot">
-              <span id="frame-desc">Warm paper and ink. Made for long reading in good light.</span>
-              <span class="frame-page">Page 1</span>
-            </div>
-          </div>
-        </div>
+        <div class="tour-end" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -576,9 +464,9 @@ const themeOptions = [
           <div>
             <span>Explore</span>
             <a href="#story">The story</a>
-            <a href="#themes">Themes</a>
             <a href="#features">Features</a>
             <a href="#download">Download</a>
+            <a href="#faq">FAQ</a>
           </div>
           <div>
             <span>Project</span>

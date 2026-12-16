@@ -31,8 +31,8 @@
     font-size: clamp(58px, 8vw, 92px);
   }
 
-  .themes-grid {
-    grid-template-columns: 260px minmax(0, 1fr);
+  .tour-rail {
+    right: -32px;
   }
 
   .bento-card--bookmarks,
@@ -150,30 +150,6 @@
     100% { left: 110%; }
   }
 
-  .themes-head {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .themes-head p {
-    max-width: 560px;
-  }
-
-  .themes-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .theme-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-  }
-
-  .theme-quote {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-  }
-
   .faq-grid {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -191,93 +167,196 @@
   .footer-ar {
     display: none;
   }
+}
 
-  /* Story on smaller screens: phone sits up top, copy card rises from the bottom */
-  .js .story-step {
-    grid-template-columns: 1fr;
-    align-content: end;
-    align-items: end;
-    gap: 0;
-    padding: 0 14px 16px;
+/* ---------- Mobile tour: sticky phone near the top, cards scroll underneath ---------- */
+@media (max-width: 768px) {
+  .tour-grid {
+    display: block;
+    padding-inline: 16px;
   }
 
-  .js .story-step[data-side='left'] .step-card,
-  .js .story-step[data-side='right'] .step-card {
-    grid-column: 1;
+  .tour-end {
+    display: none;
   }
 
-  .js .story-step .step-card {
-    width: 100%;
-    max-width: none;
-    padding: 20px 20px 17px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: color-mix(in srgb, var(--paper) 90%, transparent);
-    box-shadow: 0 22px 50px -26px rgba(8, 26, 20, 0.35);
-    -webkit-backdrop-filter: blur(18px) saturate(1.1);
-    backdrop-filter: blur(18px) saturate(1.1);
+  .tour-center {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    height: max(56svh, 450px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: calc(var(--nav-h) + 8px);
+    pointer-events: none;
   }
 
-  .js .story-step.is-active .step-card {
+  .tour-center::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -16px;
+    right: -16px;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0%,
+      var(--paper) 72%,
+      color-mix(in srgb, var(--paper) 72%, transparent) 87%,
+      transparent 100%
+    );
+  }
+
+  .tour-sticky {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+  }
+
+  .tour-aura {
+    top: 42%;
+    width: 92vw;
+    filter: blur(36px);
+  }
+
+  .tour-sticky .phone {
+    width: clamp(146px, min(40vw, 22.5vh), 182px);
+    padding: 4px;
+    border-radius: 34px;
+  }
+
+  .tour-sticky .phone::before {
+    border-radius: 32px;
+  }
+
+  .tour-sticky .phone-key {
+    display: none;
+  }
+
+  .tour-sticky .phone-screen {
+    border-radius: 30px;
+  }
+
+  .tour-sticky .statusbar {
+    height: 19px;
+    padding: 3px 15px 0;
+    font-size: 7px;
+  }
+
+  .tour-sticky .status-time {
+    width: 32px;
+    gap: 3px;
+  }
+
+  .tour-sticky .status-time::before {
+    width: 3px;
+    height: 3px;
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--screen-accent) 20%, transparent);
+  }
+
+  .tour-sticky .status-island {
+    top: 2.5px;
+    height: 11px;
+    padding-right: 4px;
+  }
+
+  .tour-sticky .status-island i {
+    width: 3.5px;
+    height: 3.5px;
+  }
+
+  .tour-sticky .status-icons {
+    width: 38px;
+    gap: 2px;
+    transform: scale(0.5);
+    transform-origin: right center;
+  }
+
+  .tour-rail {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: 6px;
     pointer-events: auto;
   }
 
-  .step-card h3 {
-    font-size: clamp(25px, 6.3vw, 32px);
-    margin-bottom: 10px;
+  .tour-dots {
+    flex-direction: row;
+    gap: 0;
   }
 
-  .step-card p {
-    margin-bottom: 12px;
-    font-size: 13.5px;
-    line-height: 1.6;
-  }
-
-  .step-meta {
-    margin-bottom: 10px;
-  }
-
-  .step-list {
-    gap: 6px;
-  }
-
-  .step-list li {
-    font-size: 12px;
-  }
-
-  .stage-top {
-    padding-top: calc(var(--nav-h) + 10px);
-  }
-
-  .stage-phone {
-    align-items: start;
-    padding-top: 34px;
-    padding-bottom: 0;
-  }
-
-  .stage-phone .phone {
-    width: clamp(188px, 54vw, 232px);
-  }
-
-  .stage-word {
-    top: 41%;
-    font-size: 56vw;
-  }
-
-  .stage-hint {
+  .tour-dots::before {
     display: none;
   }
 
-  .stage-foot {
-    display: none;
+  .tour-dot {
+    width: 22px;
+    height: 20px;
   }
 
-  .stage-orb {
-    width: 100vw;
+  .tour-dot.is-active::before {
+    width: 20px;
+    height: 6px;
+  }
+
+  .tour-count {
+    font-size: 9px;
+  }
+
+  .tour-step {
+    justify-content: center !important;
+    align-items: center;
+    min-height: 60vh;
+    padding: 0 0 12px;
+  }
+
+  .tour-step-card {
+    max-width: 440px;
+    padding: 20px 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    box-shadow: 0 22px 50px -26px rgba(8, 26, 20, 0.35);
+    text-align: left !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.1);
+    backdrop-filter: blur(16px) saturate(1.1);
+  }
+
+  .tour-step-card h3 {
+    margin-bottom: 10px;
+    font-size: clamp(25px, 6.4vw, 34px);
+  }
+
+  .tour-step-card p,
+  .tour-step[data-side='left'] .tour-step-card p,
+  .tour-step[data-side='right'] .tour-step-card p {
+    max-width: none;
+    margin-left: 0;
+    font-size: 14px;
+    line-height: 1.62;
+  }
+
+  .tour-step-label {
+    margin-bottom: 10px;
+    font-size: 9.5px;
+  }
+
+  .tour-step-hit {
+    inset: -6px;
   }
 }
 
 @media (max-width: 720px) {
+  .nav-github,
+  .nav-cta {
+    display: none;
+  }
+
   .hero h1 {
     font-size: clamp(54px, 13.5vw, 86px);
   }
@@ -304,6 +383,17 @@
 
   .bento {
     gap: 14px;
+  }
+
+  .bento-card,
+  .bento-card--bookmarks,
+  .bento-card--sync,
+  .bento-card--language,
+  .bento-card--search,
+  .bento-card--share,
+  .bento-card--open,
+  .bento-card--spread {
+    grid-column: span 12;
   }
 
   .bento-card {
@@ -365,67 +455,21 @@
   .footer-basmala {
     white-space: normal;
   }
-
-  .themes-grid {
-    gap: 18px;
-  }
-}
-
-@media (max-width: 640px) {
-  .theme-controls {
-    grid-template-columns: 1fr;
-  }
-
-  .theme-quote {
-    display: none;
-  }
-
-  .spread {
-    grid-template-columns: 1fr;
-    padding: 10px;
-  }
-
-  .spread-page:nth-child(2) {
-    display: none;
-  }
-
-  .spread::after {
-    display: none;
-  }
-
-  .spread-page .quran-page {
-    --qp-size: clamp(13px, 3.9vw, 16px);
-    aspect-ratio: 0.68;
-    padding: 22px 16px 16px;
-    border-radius: 6px;
-  }
-
-  .frame-bar {
-    padding: 5px 7px 10px;
-    font-size: 10.5px;
-  }
-
-  .frame-foot {
-    padding: 10px 7px 3px;
-    font-size: 10.5px;
-  }
-
-  .theme-option {
-    padding: 10px 11px;
-  }
-
-  .stage-dots {
-    gap: 2px;
-  }
 }
 
 @media (max-width: 560px) {
-  .nav-github {
-    display: none;
+  .nav-inner {
+    gap: 10px;
   }
 
-  .nav-inner {
-    gap: 12px;
+  .theme-btn {
+    width: 27px;
+    height: 27px;
+  }
+
+  .theme-btn svg {
+    width: 15px;
+    height: 15px;
   }
 
   .hero-cta .btn {
@@ -433,8 +477,8 @@
   }
 
   .hero-badge {
-    font-size: 10.5px;
     padding: 6px 11px 6px 9px;
+    font-size: 10px;
   }
 
   .hero-art {
@@ -448,7 +492,6 @@
 
   .section-head h2,
   .download-head h2,
-  .themes-head h2,
   .story-intro h2,
   .faq-intro h2 {
     font-size: clamp(36px, 10.5vw, 48px);
@@ -475,50 +518,20 @@
   .download-note {
     font-size: 11.5px;
   }
-
-  .stage-kicker {
-    font-size: 9px;
-  }
-
-  .stage-progress {
-    font-size: 9.5px;
-    gap: 7px;
-  }
-
-  .stage-track {
-    width: 58px;
-  }
 }
 
-@media (max-width: 960px) and (max-height: 720px) {
-  .js .step-list {
-    display: none;
+@media (max-width: 768px) and (max-height: 700px) {
+  .tour-center {
+    height: max(54svh, 400px);
+    padding-top: calc(var(--nav-h) + 4px);
   }
 
-  .js .step-card {
-    padding: 16px 18px 14px;
+  .tour-sticky .phone {
+    width: clamp(132px, min(36vw, 21vh), 160px);
   }
 
-  .js .step-card h3 {
-    font-size: 24px;
-    margin-bottom: 7px;
-  }
-
-  .js .step-card p {
-    margin-bottom: 0;
-    font-size: 12.5px;
-  }
-
-  .stage-phone {
-    padding-top: 22px;
-  }
-
-  .stage-phone .phone {
-    width: clamp(166px, 46vw, 204px);
-  }
-
-  .stage-word {
-    display: none;
+  .tour-sticky {
+    gap: 5px;
   }
 }
 
