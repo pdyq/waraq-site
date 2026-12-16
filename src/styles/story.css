@@ -139,8 +139,6 @@
   align-items: center;
   min-height: 55vh;
   padding: 20px 0;
-  opacity: 0.28;
-  transition: opacity 0.4s ease;
 }
 
 .tour-step[data-side='left'] {
@@ -151,15 +149,6 @@
 .tour-step[data-side='right'] {
   grid-column: 3;
   justify-content: flex-start;
-}
-
-.tour-step:hover {
-  opacity: 0.6;
-}
-
-.tour-step.is-active,
-.tour-step.is-active:hover {
-  opacity: 1;
 }
 
 .tour-step-card {

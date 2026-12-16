@@ -10,10 +10,11 @@ A small, plain, static page built with [Astro](https://astro.build):
 
 - **Hero** — app icon, version line, a single headline, short description, two download
   buttons and three short facts. No illustrations, gradients or floating widgets.
-- **Sticky phone tour** — a pinned phone stays vertically centred while six feature steps
-  scroll past it. The screens inside the phone are **real Waraq app screenshots** (captured
-  from the Android app on an emulator), not mock UI. The frame and `9:41` status bar are CSS
-  around those screenshots.
+- **Sticky phone tour** — on desktop a pinned phone stays vertically centred while six feature
+  steps scroll past it in alternating side columns. The screens inside the phone are **real
+  Waraq app screenshots** (captured from the Android app on an emulator), not mock UI. The
+  frame and `9:41` status bar are CSS around those screenshots. On phones the tour becomes a
+  static phone followed by plain stacked cards, so nothing overlaps and no card is dimmed.
 - **Website themes** — four themes switchable from **icon-only buttons in the navbar**:
   Daylight, Sunset, Evening and Midnight. The choice applies to the whole site and is
   remembered in `localStorage`.
@@ -77,17 +78,19 @@ The tour is a three-column CSS grid inside a tall section (437vh on desktop):
   its height above its sticky box, that clearance keeps the phone below the story-intro
   heading while it scrolls into view, so it never covers “Less app. More mushaf.”
 - `src/scripts/site.ts` observes the steps with `IntersectionObserver` and
-  `rootMargin: '-45% 0px -45% 0px'`. The active block gets `opacity: 1`; inactive blocks
-  sit at `opacity: 0.28`. The observer sets `data-step` on the tour and `data-screen` on the
-  phone, which crossfades/slides the matching screenshot.
+  `rootMargin: '-45% 0px -45% 0px'`. Cards are never transparent or dimmed — every step
+  stays at full opacity. The observer sets `data-step` on the tour and `data-screen` on the
+  phone, which crossfades/slides the matching screenshot and updates the dots/counter.
 - The vertical dots + `01 / 06` counter beside the phone are clickable; clicking a step block
   also smooth-scrolls to that step.
 - Once the last step has been passed, the sticky phone unpins and scrolls up with the section.
 - On screens up to 768px, `.tour` drops the top padding and `.tour-grid` becomes a single
-  column. `.tour-center` is the sticky element (pinned at `top: 0`, with the phone starting
-  below the navbar) and the step cards flow underneath it with a paper fade. The observer
-  band moves to `-66% 0px -12% 0px` so the active step is the card visible below the pinned
-  phone, and scroll-to-step centres cards at 77% of the viewport.
+  column. `.tour-center` is a normal static block with the phone, dots and counter at the top;
+  each `.tour-step` is a full-width, full-opacity card beneath it with a top rule. Nothing is
+  sticky, there is no overlay/fade, and the phone can never cover a card. The observer keeps
+  using `-45% 0px -45% 0px` so the active screen/dot follows the card nearest the viewport
+  centre, and tapping a dot smooth-scrolls that card to the centre. The card click overlay
+  (`.tour-step-hit`) is disabled on mobile so text can be selected.
 - No ancestor of the sticky element uses `overflow: hidden`; the page uses
   `overflow-x: clip` on `body` instead.
 - Without JavaScript the steps are a normal stacked list and the phone column stays hidden.

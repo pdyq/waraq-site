@@ -101,8 +101,6 @@ let activeStep = -1;
 let tourObserver: IntersectionObserver | null = null;
 const visibleSteps = new Set<number>();
 
-const isMobileTour = () => window.innerWidth <= 768;
-
 const setActiveStep = (index: number) => {
   if (index === activeStep || !tour || index < 0 || index >= tourSteps.length) return;
   activeStep = index;
@@ -128,10 +126,9 @@ const setActiveStep = (index: number) => {
   }
 };
 
-const getTourBandCenter = () => window.innerHeight * (isMobileTour() ? 0.77 : 0.5);
+const getTourBandCenter = () => window.innerHeight * 0.5;
 
-const getTourRootMargin = () =>
-  isMobileTour() ? '-66% 0px -12% 0px' : '-45% 0px -45% 0px';
+const getTourRootMargin = () => '-45% 0px -45% 0px';
 
 const pickVisibleStep = () => {
   if (!visibleSteps.size) return;
