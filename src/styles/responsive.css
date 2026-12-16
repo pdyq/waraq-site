@@ -171,6 +171,10 @@
 
 /* ---------- Mobile tour: sticky phone near the top, cards scroll underneath ---------- */
 @media (max-width: 768px) {
+  .tour {
+    padding-top: 0;
+  }
+
   .tour-grid {
     display: block;
     padding-inline: 16px;

@@ -200,8 +200,7 @@ const scrollToStep = (index: number) => {
   if (!step) return;
   const rect = step.getBoundingClientRect();
   const targetCenter = getTourBandCenter();
-  const tourTop = tour ? window.scrollY + tour.getBoundingClientRect().top : 0;
-  const top = Math.max(tourTop, window.scrollY + rect.top + rect.height / 2 - targetCenter);
+  const top = window.scrollY + rect.top + rect.height / 2 - targetCenter;
   window.scrollTo({
     top: Math.max(0, top),
     behavior: reduceMotionQuery.matches ? 'auto' : 'smooth',

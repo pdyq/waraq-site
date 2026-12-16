@@ -65,23 +65,26 @@ src/
 
 ## How the sticky tour works
 
-The tour is a real three-column CSS grid inside a tall section (445vh on desktop):
+The tour is a real three-column CSS grid inside a tall section (437vh on desktop):
 
 - `.tour-grid` is `grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`.
 - Six `.tour-step` blocks are placed in rows 1–6, alternating `grid-column: 1` (left) and
-  `grid-column: 3` (right), each with `min-height: 65vh`.
-- `.tour-center` is the middle column and spans all seven rows (six steps + a 55vh
+  `grid-column: 3` (right), each with `min-height: 55vh`.
+- `.tour-center` is the middle column and spans all seven rows (six steps + a 62vh
   `.tour-end` buffer that lets the phone stay pinned until the final step is centred).
 - `.tour-sticky` uses `position: sticky; top: 50%; transform: translateY(-50%)`, so the
   phone stays fixed at the vertical centre while the page scrolls.
+- `.tour` has 45vh of top padding. Because `translateY(-50%)` visually shifts the phone half
+  its height above its sticky box, that clearance keeps the phone below the story-intro
+  heading while it scrolls into view, so it never covers “Less app. More mushaf.”
 - `src/scripts/site.ts` observes the steps with `IntersectionObserver` and
   `rootMargin: '-45% 0px -45% 0px'`. The active block gets `opacity: 1`; inactive blocks
   sit at `opacity: 0.28`. The observer sets `data-step` on the tour (which drives the accent
   colour) and `data-screen` on the phone (which crossfades/slides the matching screenshot).
 - The vertical dots + `01 / 06` counter beside the phone are clickable; clicking a step block
-  also smooth-scrolls to that step. Clicking step 1 clamps to the top of the tour.
+  also smooth-scrolls to that step.
 - Once the last step has been passed, the sticky phone unpins and scrolls up with the section.
-- On screens up to 768px, `.tour-grid` becomes a single column. `.tour-center` is the sticky
+- On screens up to 768px, `.tour` drops the top padding and `.tour-grid` becomes a single column. `.tour-center` is the sticky
   element (pinned at `top: 0`, with the phone starting below the navbar) and the step cards
   flow underneath it with a paper fade. The observer band moves to `-66% 0px -12% 0px` so the
   active step is the card visible below the pinned phone, and scroll-to-step centers cards at
