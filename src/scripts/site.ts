@@ -36,26 +36,6 @@ document.addEventListener('click', (event) => {
 window.addEventListener('scroll', onNavScroll, { passive: true });
 onNavScroll();
 
-/* ---------- Reveal on scroll ---------- */
-const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
-  );
-
-  revealEls.forEach((el) => revealObserver.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('is-visible'));
-}
-
 /* ---------- Website themes ---------- */
 const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
 const themeSwitch = document.getElementById('theme-switch');

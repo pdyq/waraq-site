@@ -6,22 +6,24 @@ Live at [waraq.pdyq.fyi](https://waraq.pdyq.fyi) (Cloudflare Pages, planned).
 
 ## What is here
 
-A single, fast, static page built with [Astro](https://astro.build):
+A small, plain, static page built with [Astro](https://astro.build):
 
-- **Hero** — “The mushaf, first.” with a CSS-rendered Madani spread and floating feature chips.
-- **Sticky phone tour** — a pinned phone stays vertically centred while six feature steps scroll
-  past it. The screens inside the phone are **real Waraq app screenshots** (captured from the
-  Android app on an emulator), not mock UI. The phone frame, dynamic island and `9:41` status
-  bar are CSS around those screenshots.
+- **Hero** — app icon, version line, a single headline, short description, two download
+  buttons and three short facts. No illustrations, gradients or floating widgets.
+- **Sticky phone tour** — a pinned phone stays vertically centred while six feature steps
+  scroll past it. The screens inside the phone are **real Waraq app screenshots** (captured
+  from the Android app on an emulator), not mock UI. The frame and `9:41` status bar are CSS
+  around those screenshots.
 - **Website themes** — four themes switchable from **icon-only buttons in the navbar**:
   Daylight, Sunset, Evening and Midnight. The choice applies to the whole site and is
   remembered in `localStorage`.
-- **Bento** — search, landscape spread, bookmarks, Content Sync, bilingual UI, copy/share,
-  and open source/privacy.
-- **Quran 17:9 band**, **Download** cards for Android and iOS, **FAQ**, and a credits footer.
+- **Also included** — a plain two-column text list: search, spread, bookmarks, Content Sync,
+  copy/share and bilingual UI.
+- **Download** — two simple bordered cards for Android and iOS.
+- **FAQ** and a plain footer with credits.
 
 No tracking, no analytics, no third-party runtime requests. Fonts are self-hosted through
-`@fontsource`.
+`@fontsource` (Inter and Amiri).
 
 ## Develop
 
@@ -40,32 +42,29 @@ npm run preview   # serve dist/
 public/
   app-icon.webp, icon-192.webp, favicon.png, apple-touch-icon.png
   og.png                 social share image (1200×630)
-  pattern.svg            eight-point star lattice
   robots.txt, sitemap.xml, _headers
   screens/               real app screenshots used in the phone frame
     page.webp, ayah.webp, words.webp, tajweed.webp, player.webp, downloads.webp
 src/
   layouts/Base.astro     document head, fonts, meta, theme init script
-  pages/index.astro      page content, tour steps
+  pages/index.astro      page content, tour steps, extras
   components/
     Phone.astro          phone frame + six screenshot screens + fake status bar
-    QuranPage.astro      reusable Mushaf page artwork (hero)
     ThemeGlyph.astro     sun, sunset, moon-horizon and moon icons
     Logo.astro, Icon.astro
-  scripts/site.ts        nav, reveals, sticky tour observer, theme switcher
+  scripts/site.ts        nav, sticky tour observer, theme switcher
   styles/
     global.css           imports the partials below
     base.css             theme tokens, reset, buttons, nav, hero
     story.css            story intro, 3-column sticky tour, progress rail
-    bento.css            feature grid
-    lower.css            verse band, download, FAQ, footer
+    lower.css            extras, download, FAQ, footer
     responsive.css       breakpoints, mobile tour, reduced motion
-    phone.css            Mushaf hero artwork + phone frame + screenshot crossfade
+    phone.css            phone frame + screenshot crossfade
 ```
 
 ## How the sticky tour works
 
-The tour is a real three-column CSS grid inside a tall section (437vh on desktop):
+The tour is a three-column CSS grid inside a tall section (437vh on desktop):
 
 - `.tour-grid` is `grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`.
 - Six `.tour-step` blocks are placed in rows 1–6, alternating `grid-column: 1` (left) and
@@ -79,16 +78,16 @@ The tour is a real three-column CSS grid inside a tall section (437vh on desktop
   heading while it scrolls into view, so it never covers “Less app. More mushaf.”
 - `src/scripts/site.ts` observes the steps with `IntersectionObserver` and
   `rootMargin: '-45% 0px -45% 0px'`. The active block gets `opacity: 1`; inactive blocks
-  sit at `opacity: 0.28`. The observer sets `data-step` on the tour (which drives the accent
-  colour) and `data-screen` on the phone (which crossfades/slides the matching screenshot).
+  sit at `opacity: 0.28`. The observer sets `data-step` on the tour and `data-screen` on the
+  phone, which crossfades/slides the matching screenshot.
 - The vertical dots + `01 / 06` counter beside the phone are clickable; clicking a step block
   also smooth-scrolls to that step.
 - Once the last step has been passed, the sticky phone unpins and scrolls up with the section.
-- On screens up to 768px, `.tour` drops the top padding and `.tour-grid` becomes a single column. `.tour-center` is the sticky
-  element (pinned at `top: 0`, with the phone starting below the navbar) and the step cards
-  flow underneath it with a paper fade. The observer band moves to `-66% 0px -12% 0px` so the
-  active step is the card visible below the pinned phone, and scroll-to-step centers cards at
-  77% of the viewport.
+- On screens up to 768px, `.tour` drops the top padding and `.tour-grid` becomes a single
+  column. `.tour-center` is the sticky element (pinned at `top: 0`, with the phone starting
+  below the navbar) and the step cards flow underneath it with a paper fade. The observer
+  band moves to `-66% 0px -12% 0px` so the active step is the card visible below the pinned
+  phone, and scroll-to-step centres cards at 77% of the viewport.
 - No ancestor of the sticky element uses `overflow: hidden`; the page uses
   `overflow-x: clip` on `body` instead.
 - Without JavaScript the steps are a normal stacked list and the phone column stays hidden.
@@ -110,10 +109,9 @@ An inline script in `Base.astro` applies the saved theme from
 | Moon horizon | `evening` | Evening | `#17110c` | `#eadfc8` | gold `#d6b46a` |
 | Moon | `night` | Midnight (OLED) | `#000000` | `#ece9e1` | muted gold `#c9b27c` |
 
-All colour tokens live at the top of `src/styles/base.css`. The Deep/Footer/Android sections
-use separate `--deep*` tokens so they stay dark in every theme. The icons are the same
-glyphs as the app (`ThemeGlyph.astro` mirrors `lib/app/theme_glyph.dart`). The navbar buttons
-are icon-only, with `aria-label` and `title` for accessibility; arrow keys cycle the group.
+All colour tokens live at the top of `src/styles/base.css`. The icons are the same glyphs as
+the app (`ThemeGlyph.astro` mirrors `lib/app/theme_glyph.dart`). The navbar buttons are
+icon-only, with `aria-label` and `title` for accessibility; arrow keys cycle the group.
 
 The real app screenshots in the phone remain Daylight captures (the emulator was running the
 app in its Daylight theme). When other captures are available, add them under
@@ -149,7 +147,7 @@ const privacy = 'https://waraq-qf.pdyq.fyi/privacy';
 ```
 
 The download buttons point at the GitHub Releases page so they keep working as new betas are
-tagged. The `v0.1.1 beta` label lives in the hero badge.
+tagged. The `v0.1.1 beta` label lives in the hero kicker.
 
 ## Deploy (Cloudflare Pages)
 
@@ -165,11 +163,9 @@ tagged. The `v0.1.1 beta` label lives in the hero badge.
 ## Licenses and credits
 
 - Site code: MIT — see `LICENSE`.
-- Inter, Newsreader, Amiri and Amiri Quran: SIL Open Font License 1.1, self-hosted via
-  `@fontsource`.
+- Inter, Amiri and Amiri Quran: SIL Open Font License 1.1, self-hosted via `@fontsource`.
 - App screenshots: from the Waraq app (GPL-3.0). Quran text shown in them is from the app's
   bundled Madani mushaf / Quran Foundation content; credits are listed in the site footer
   and in the app repo's `README.md`: Quran Foundation, KFGQPC Madani mushaf via Quran Engine
   (CC BY 4.0), DigitalKhatt letter layers (MIT), and Quranic Arabic Corpus morphology
   (GPL-3.0, © Kais Dukes).
-- Hero Quran artwork uses ayah excerpts Al-Fatiha 1:1–7, Al-Baqarah 2:1–5 and 2:255.
