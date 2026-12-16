@@ -8,10 +8,6 @@ const closeMenu = () => {
   navToggle?.setAttribute('aria-label', 'Open menu');
 };
 
-const onNavScroll = () => {
-  nav?.classList.toggle('is-scrolled', window.scrollY > 12);
-};
-
 navToggle?.addEventListener('click', () => {
   const open = !nav?.classList.contains('menu-open');
   nav?.classList.toggle('menu-open', open);
@@ -32,9 +28,6 @@ document.addEventListener('click', (event) => {
   if (nav.contains(event.target as Node)) return;
   closeMenu();
 });
-
-window.addEventListener('scroll', onNavScroll, { passive: true });
-onNavScroll();
 
 /* ---------- Website themes ---------- */
 const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]'));
@@ -88,121 +81,115 @@ themeSwitch?.addEventListener('keydown', (event) => {
 
 applyTheme(document.documentElement.dataset.theme ?? 'paper', false);
 
-/* ---------- Sticky phone tour ---------- */
+/* ---------- Looping phone tour ---------- */
 const tour = document.getElementById('tour');
-const tourGrid = document.getElementById('tour-grid');
 const tourSteps = Array.from(document.querySelectorAll<HTMLElement>('.tour-step'));
 const tourDots = Array.from(document.querySelectorAll<HTMLButtonElement>('.tour-dot'));
 const tourCount = document.getElementById('tour-count');
 const phone = document.getElementById('showcase-phone');
+const prevButton = document.getElementById('tour-prev');
+const nextButton = document.getElementById('tour-next');
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let activeStep = -1;
-let tourObserver: IntersectionObserver | null = null;
-const visibleSteps = new Set<number>();
+const AUTOPLAY_MS = 4800;
+let activeStep = 0;
+let autoplayTimer = 0;
+let inView = false;
+let focusPaused = false;
 
-const setActiveStep = (index: number) => {
-  if (index === activeStep || !tour || index < 0 || index >= tourSteps.length) return;
-  activeStep = index;
+const pad = (value: number) => String(value).padStart(2, '0');
 
-  tour.dataset.step = String(index);
-  if (phone) phone.dataset.screen = String(index);
+const showStep = (index: number) => {
+  if (!tourSteps.length) return;
+  const next = ((index % tourSteps.length) + tourSteps.length) % tourSteps.length;
+  activeStep = next;
 
-  tourSteps.forEach((step, i) => {
-    const active = i === index;
-    step.classList.toggle('is-active', active);
-    const hit = step.querySelector<HTMLButtonElement>('.tour-step-hit');
-    if (hit) hit.setAttribute('aria-current', active ? 'step' : 'false');
-  });
+  if (tour) tour.dataset.step = String(next);
+  if (phone) phone.dataset.screen = String(next);
 
+  tourSteps.forEach((step) => step.classList.toggle('is-active', Number(step.dataset.step) === next));
   tourDots.forEach((dot, i) => {
-    const active = i === index;
-    dot.classList.toggle('is-active', active);
-    dot.setAttribute('aria-current', active ? 'step' : 'false');
+    const selected = i === next;
+    dot.classList.toggle('is-active', selected);
+    dot.setAttribute('aria-current', selected ? 'step' : 'false');
   });
-
-  if (tourCount) {
-    tourCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tourSteps.length).padStart(2, '0')}`;
-  }
+  if (tourCount) tourCount.textContent = `${pad(next + 1)} / ${pad(tourSteps.length)}`;
 };
 
-const getTourBandCenter = () => window.innerHeight * 0.5;
-
-const getTourRootMargin = () => '-45% 0px -45% 0px';
-
-const pickVisibleStep = () => {
-  if (!visibleSteps.size) return;
-  const target = getTourBandCenter();
-  let best = -1;
-  let bestDistance = Number.POSITIVE_INFINITY;
-  visibleSteps.forEach((index) => {
-    const rect = tourSteps[index].getBoundingClientRect();
-    const center = rect.top + rect.height / 2;
-    const distance = Math.abs(center - target);
-    if (distance < bestDistance) {
-      bestDistance = distance;
-      best = index;
-    }
-  });
-  if (best >= 0) setActiveStep(best);
+const clearAutoplay = () => {
+  if (!autoplayTimer) return;
+  window.clearTimeout(autoplayTimer);
+  autoplayTimer = 0;
 };
 
-const setupTourObserver = () => {
-  if (!tour || !tourGrid || !tourSteps.length) return;
-  tourObserver?.disconnect();
-  visibleSteps.clear();
+const canAutoplay = () =>
+  inView && !focusPaused && !document.hidden && !reduceMotionQuery.matches;
 
-  if (!('IntersectionObserver' in window)) {
-    setActiveStep(0);
-    return;
-  }
-
-  tourObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const index = Number((entry.target as HTMLElement).dataset.step);
-        if (entry.isIntersecting) visibleSteps.add(index);
-        else visibleSteps.delete(index);
-      });
-      pickVisibleStep();
-    },
-    { root: null, rootMargin: getTourRootMargin(), threshold: 0 },
-  );
-
-  tourSteps.forEach((step) => tourObserver?.observe(step));
+const scheduleAutoplay = () => {
+  clearAutoplay();
+  if (!canAutoplay()) return;
+  autoplayTimer = window.setTimeout(() => {
+    autoplayTimer = 0;
+    showStep(activeStep + 1);
+    scheduleAutoplay();
+  }, AUTOPLAY_MS);
 };
 
-const scrollToStep = (index: number) => {
-  const step = tourSteps[index];
-  if (!step) return;
-  const rect = step.getBoundingClientRect();
-  const targetCenter = getTourBandCenter();
-  const top = window.scrollY + rect.top + rect.height / 2 - targetCenter;
-  window.scrollTo({
-    top: Math.max(0, top),
-    behavior: reduceMotionQuery.matches ? 'auto' : 'smooth',
-  });
+const jumpTo = (index: number) => {
+  showStep(index);
+  scheduleAutoplay();
 };
+
+prevButton?.addEventListener('click', () => jumpTo(activeStep - 1));
+nextButton?.addEventListener('click', () => jumpTo(activeStep + 1));
 
 tourDots.forEach((dot) => {
-  dot.addEventListener('click', () => scrollToStep(Number(dot.dataset.stepTarget ?? 0)));
+  dot.addEventListener('click', () => jumpTo(Number(dot.dataset.stepTarget ?? 0)));
 });
 
-tourSteps.forEach((step) => {
-  step.querySelector<HTMLButtonElement>('.tour-step-hit')?.addEventListener('click', () => {
-    scrollToStep(Number(step.dataset.step ?? 0));
-  });
+tour?.addEventListener('focusin', (event) => {
+  const target = event.target;
+  if (target instanceof HTMLElement && target.matches(':focus-visible')) {
+    focusPaused = true;
+    clearAutoplay();
+  }
 });
 
-let resizeTimer = 0;
-window.addEventListener('resize', () => {
-  window.clearTimeout(resizeTimer);
-  resizeTimer = window.setTimeout(() => {
-    setupTourObserver();
-    activeStep = -1;
-    pickVisibleStep();
-  }, 150);
+tour?.addEventListener('focusout', (event) => {
+  const related = event.relatedTarget;
+  if (related instanceof Node && tour?.contains(related)) return;
+  focusPaused = false;
+  scheduleAutoplay();
 });
 
-setActiveStep(0);
-setupTourObserver();
+window.addEventListener('keydown', (event) => {
+  if (!inView) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const target = event.target;
+  if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  event.preventDefault();
+  jumpTo(activeStep + (event.key === 'ArrowRight' ? 1 : -1));
+});
+
+document.addEventListener('visibilitychange', scheduleAutoplay);
+reduceMotionQuery.addEventListener?.('change', scheduleAutoplay);
+
+showStep(0);
+
+if ('IntersectionObserver' in window && tour) {
+  const viewObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        inView = entry.isIntersecting;
+        if (inView) scheduleAutoplay();
+        else clearAutoplay();
+      });
+    },
+    { threshold: 0.25 },
+  );
+  viewObserver.observe(tour);
+} else {
+  inView = true;
+  scheduleAutoplay();
+}

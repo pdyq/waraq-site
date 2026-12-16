@@ -49,6 +49,10 @@ const steps = [
   },
 ];
 
+const indexedSteps = steps.map((step, index) => ({ ...step, index }));
+const leftSteps = indexedSteps.filter((step) => step.side === 'left');
+const rightSteps = indexedSteps.filter((step) => step.side === 'right');
+
 const extras = [
   { title: 'Search & jump', body: 'Search the Arabic text or your translations, or jump straight to a surah, juz, page or ayah.' },
   { title: 'Two-page spread', body: 'Turn your phone sideways or open it on a tablet for a Madani spread, with pages turning right to left.' },
@@ -135,50 +139,69 @@ const themeOptions = [
       </div>
     </section>
 
-    <section class="tour" id="tour" data-step="0" aria-label="A tour of Waraq">
+    <section class="tour" id="tour" aria-label="A tour of Waraq">
       <div class="tour-grid" id="tour-grid">
-        <div class="tour-center">
-          <div class="tour-sticky">
-            <Phone />
-            <div class="tour-rail" role="group" aria-label="Tour progress">
-              <div class="tour-dots" id="tour-dots">
-                {steps.map((step, i) => (
-                  <button
-                    type="button"
-                    class:list={['tour-dot', { 'is-active': i === 0 }]}
-                    data-step-target={i}
-                    aria-label={`Step ${i + 1}: ${step.label}`}
-                    aria-current={i === 0 ? 'step' : 'false'}
-                  ></button>
-                ))}
+        <div class="tour-steps tour-steps--left">
+          {leftSteps.map((step) => (
+            <article
+              class:list={['tour-step', { 'is-active': step.index === 0 }]}
+              data-step={step.index}
+              data-side="left"
+              aria-labelledby={`tour-title-${step.index}`}
+            >
+              <div class="tour-step-card">
+                <span class="tour-step-label"><i>0{step.index + 1}</i><span>{step.label}</span></span>
+                <h3 id={`tour-title-${step.index}`}>{step.title}</h3>
+                <p>{step.body}</p>
               </div>
-              <span class="tour-count" id="tour-count">01 / 06</span>
+            </article>
+          ))}
+        </div>
+
+        <div class="tour-center">
+          <div class="tour-phone-row">
+            <button class="tour-arrow" id="tour-prev" type="button" aria-label="Previous feature">
+              <Icon name="chevron-left" size={20} />
+            </button>
+            <div class="tour-phone">
+              <Phone />
             </div>
+            <button class="tour-arrow" id="tour-next" type="button" aria-label="Next feature">
+              <Icon name="chevron-right" size={20} />
+            </button>
+          </div>
+          <div class="tour-rail" role="group" aria-label="Tour progress">
+            <div class="tour-dots" id="tour-dots">
+              {steps.map((step, i) => (
+                <button
+                  type="button"
+                  class:list={['tour-dot', { 'is-active': i === 0 }]}
+                  data-step-target={i}
+                  aria-label={`Show step ${i + 1}: ${step.label}`}
+                  aria-current={i === 0 ? 'step' : 'false'}
+                ></button>
+              ))}
+            </div>
+            <span class="tour-count" id="tour-count">01 / 06</span>
           </div>
         </div>
 
-        {steps.map((step, i) => (
-          <article
-            class:list={['tour-step', { 'is-active': i === 0 }]}
-            data-step={i}
-            data-side={step.side}
-            style={`grid-row: ${i + 1};`}
-            aria-labelledby={`tour-title-${i}`}
-          >
-            <div class="tour-step-card">
-              <span class="tour-step-label"><i>0{i + 1}</i><span>{step.label}</span></span>
-              <h3 id={`tour-title-${i}`}>{step.title}</h3>
-              <p>{step.body}</p>
-              <button
-                class="tour-step-hit"
-                type="button"
-                data-step-target={i}
-                aria-label={`Scroll to step ${i + 1}: ${step.label}`}
-              ></button>
-            </div>
-          </article>
-        ))}
-        <div class="tour-end" aria-hidden="true"></div>
+        <div class="tour-steps tour-steps--right">
+          {rightSteps.map((step) => (
+            <article
+              class:list={['tour-step', { 'is-active': false }]}
+              data-step={step.index}
+              data-side="right"
+              aria-labelledby={`tour-title-${step.index}`}
+            >
+              <div class="tour-step-card">
+                <span class="tour-step-label"><i>0{step.index + 1}</i><span>{step.label}</span></span>
+                <h3 id={`tour-title-${step.index}`}>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 

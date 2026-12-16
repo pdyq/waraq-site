@@ -1,3 +1,14 @@
+@media (max-width: 1020px) {
+  .tour-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tour-phone-row {
+    gap: 8px;
+  }
+}
+
 @media (max-width: 960px) {
   .nav-links {
     position: absolute;
@@ -59,123 +70,97 @@
   }
 }
 
-/* ---------- Mobile tour: phone on top, plain stacked cards below ---------- */
+/* ---------- Mobile tour: phone row on top, the active feature below ---------- */
 @media (max-width: 768px) {
   .tour {
-    padding-top: 0;
+    padding: calc(var(--nav-h) + 12px) 0 36px;
   }
 
   .tour-grid {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding-inline: 20px;
   }
 
-  .tour-end {
-    display: none;
-  }
-
   .tour-center {
-    position: static;
-    height: auto;
-    display: flex;
-    justify-content: center;
-    padding: 0 0 20px;
+    order: 1;
+    width: 100%;
+    max-width: 460px;
+    gap: 12px;
   }
 
-  .tour-sticky {
-    position: static;
-    transform: none;
-    flex-direction: column;
-    align-items: center;
+  .tour-phone-row {
     gap: 10px;
-    padding: 0;
   }
 
-  .tour-sticky .phone {
-    width: clamp(190px, 54vw, 232px);
+  .tour-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tour-phone .phone {
+    width: clamp(168px, 48vw, 216px);
     padding: 5px;
     border-radius: 42px;
   }
 
-  .tour-sticky .phone::before {
+  .tour-phone .phone::before {
     border-radius: 40px;
   }
 
-  .tour-sticky .phone-key {
+  .tour-phone .phone-key {
     display: none;
   }
 
-  .tour-sticky .phone-screen {
+  .tour-phone .phone-screen {
     border-radius: 37px;
   }
 
-  .tour-sticky .statusbar {
-    height: 25px;
-    padding: 5px 16px 0;
-    font-size: 8.5px;
+  .tour-phone .statusbar {
+    height: 23px;
+    padding: 4px 15px 0;
+    font-size: 8px;
   }
 
-  .tour-sticky .status-time {
-    width: 38px;
+  .tour-phone .status-time {
+    width: 36px;
   }
 
-  .tour-sticky .status-island {
-    top: 4px;
-    height: 15px;
+  .tour-phone .status-island {
+    top: 3.5px;
+    height: 14px;
     padding-right: 5px;
   }
 
-  .tour-sticky .status-island i {
+  .tour-phone .status-island i {
     width: 5px;
     height: 5px;
   }
 
-  .tour-sticky .status-icons {
-    width: 48px;
+  .tour-phone .status-icons {
+    width: 44px;
     gap: 3px;
-    transform: scale(0.65);
+    transform: scale(0.6);
     transform-origin: right center;
   }
 
-  .tour-rail {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    gap: 8px;
-  }
-
-  .tour-dots {
-    flex-direction: row;
-    gap: 0;
-  }
-
-  .tour-dots::before {
-    display: none;
-  }
-
-  .tour-dot {
-    width: 22px;
-    height: 20px;
-  }
-
-  .tour-dot.is-active::before {
-    width: 20px;
-    height: 6px;
-  }
-
-  .tour-count {
-    font-size: 9px;
-  }
-
-  .tour-step {
+  .tour-steps--left,
+  .tour-steps--right {
+    order: 2;
     display: block;
-    min-height: 0;
-    padding: 0;
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .tour-step.is-active {
+    display: block;
   }
 
   .tour-step-card {
     max-width: none;
-    padding: 22px 0 24px;
+    margin: 0 !important;
+    padding-top: 20px;
     border-top: 1px solid var(--line);
     text-align: left !important;
   }
@@ -186,8 +171,8 @@
   }
 
   .tour-step-card p,
-  .tour-step[data-side='left'] .tour-step-card p,
-  .tour-step[data-side='right'] .tour-step-card p {
+  .tour-steps--left .tour-step-card p,
+  .tour-steps--right .tour-step-card p {
     max-width: none;
     margin-left: 0;
     font-size: 14.5px;
@@ -197,10 +182,6 @@
   .tour-step-label {
     margin-bottom: 9px;
     font-size: 9.5px;
-  }
-
-  .tour-step-hit {
-    display: none;
   }
 }
 

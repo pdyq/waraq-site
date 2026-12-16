@@ -10,11 +10,13 @@ A small, plain, static page built with [Astro](https://astro.build):
 
 - **Hero** — app icon, version line, a single headline, short description, two download
   buttons and three short facts. No illustrations, gradients or floating widgets.
-- **Sticky phone tour** — on desktop a pinned phone stays vertically centred while six feature
-  steps scroll past it in alternating side columns. The screens inside the phone are **real
-  Waraq app screenshots** (captured from the Android app on an emulator), not mock UI. The
-  frame and `9:41` status bar are CSS around those screenshots. On phones the tour becomes a
-  static phone followed by plain stacked cards, so nothing overlaps and no card is dimmed.
+- **Looping phone tour** — a centred phone automatically cycles through six feature screens
+  (every 4.8s), looping back to the first, with left/right arrow buttons beside it for manual
+  jumps. Dots and a `01 / 06` counter sit under the phone. One feature card is shown at a
+  time, alternating sides (left, right, left, …); nothing overlaps and no other cards are
+  visible or dimmed. The screens inside the phone are **real Waraq app screenshots**
+  (captured from the Android app on an emulator), not mock UI. The frame and `9:41` status
+  bar are CSS around those screenshots.
 - **Website themes** — four themes switchable from **icon-only buttons in the navbar**:
   Daylight, Sunset, Evening and Midnight. The choice applies to the whole site and is
   remembered in `localStorage`.
@@ -53,48 +55,48 @@ src/
     Phone.astro          phone frame + six screenshot screens + fake status bar
     ThemeGlyph.astro     sun, sunset, moon-horizon and moon icons
     Logo.astro, Icon.astro
-  scripts/site.ts        nav, sticky tour observer, theme switcher
+  scripts/site.ts        nav, looping tour autoplay/arrows, theme switcher
   styles/
     global.css           imports the partials below
     base.css             theme tokens, reset, buttons, nav, hero
-    story.css            story intro, 3-column sticky tour, progress rail
+    story.css            story intro, 3-column looping tour, arrows, rail
     lower.css            extras, download, FAQ, footer
     responsive.css       breakpoints, mobile tour, reduced motion
     phone.css            phone frame + screenshot crossfade
 ```
 
-## How the sticky tour works
+## How the looping tour works
 
-The tour is a three-column CSS grid inside a tall section (437vh on desktop):
+The tour is a three-column CSS grid (phone in the middle, active copy on one side):
 
-- `.tour-grid` is `grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`.
-- Six `.tour-step` blocks are placed in rows 1–6, alternating `grid-column: 1` (left) and
-  `grid-column: 3` (right), each with `min-height: 55vh`.
-- `.tour-center` is the middle column and spans all seven rows (six steps + a 62vh
-  `.tour-end` buffer that lets the phone stay pinned until the final step is centred).
-- `.tour-sticky` uses `position: sticky; top: 50%; transform: translateY(-50%)`, so the
-  phone stays fixed at the vertical centre while the page scrolls.
-- `.tour` has 45vh of top padding. Because `translateY(-50%)` visually shifts the phone half
-  its height above its sticky box, that clearance keeps the phone below the story-intro
-  heading while it scrolls into view, so it never covers “Less app. More mushaf.”
-- `src/scripts/site.ts` observes the steps with `IntersectionObserver` and
-  `rootMargin: '-45% 0px -45% 0px'`. Cards are never transparent or dimmed — every step
-  stays at full opacity. The observer sets `data-step` on the tour and `data-screen` on the
-  phone, which crossfades/slides the matching screenshot and updates the dots/counter.
-- The vertical dots + `01 / 06` counter beside the phone are clickable; clicking a step block
-  also smooth-scrolls to that step.
-- Once the last step has been passed, the sticky phone unpins and scrolls up with the section.
-- On screens up to 768px, `.tour` drops the top padding and `.tour-grid` becomes a single
-  column. `.tour-center` is a normal static block with the phone, dots and counter at the top;
-  each `.tour-step` is a full-width, full-opacity card beneath it with a top rule. Nothing is
-  sticky, there is no overlay/fade, and the phone can never cover a card. The observer keeps
-  using `-45% 0px -45% 0px` so the active screen/dot follows the card nearest the viewport
-  centre, and tapping a dot smooth-scrolls that card to the centre. The card click overlay
-  (`.tour-step-hit`) is disabled on mobile so text can be selected.
-- No ancestor of the sticky element uses `overflow: hidden`; the page uses
-  `overflow-x: clip` on `body` instead.
-- Without JavaScript the steps are a normal stacked list and the phone column stays hidden.
-- `prefers-reduced-motion` disables smooth scrolling and animation.
+- `.tour-grid` is `grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`, vertically
+  centred in a normal section (no tall scroll track, no `position: sticky`).
+- `.tour-center` holds `.tour-phone-row` — previous button, phone, next button — with the
+  dots and `01 / 06` counter in `.tour-rail` beneath it.
+- `.tour-steps--left` (grid column 1) holds steps 1, 3 and 5; `.tour-steps--right` (grid
+  column 3) holds steps 2, 4 and 6. Only `.tour-step.is-active` is displayed (`display:
+  none` for the rest), so there are never transparent/dimmed cards or overlapping phone and
+  text. The active card enters with a small slide and no opacity fade.
+- `src/scripts/site.ts` owns an `activeStep` index from 0–5 and a single `showStep()` that
+  updates the visible card, the phone screen (`data-screen`), the dots, the counter and
+  `aria-current`. Navigation wraps: previous from step 1 goes to step 6, next from step 6
+  goes to step 1.
+- **Autoplay:** a `setTimeout` chain advances one step every 4.8s while the tour is in view
+  (`IntersectionObserver`, threshold 0.25), the tab is visible and
+  `prefers-reduced-motion` is off. It does not pause on hover; clicking an arrow, dot or
+  pressing an arrow key resets the 4.8s timer. Keyboard focus on a control via Tab pauses
+  autoplay until focus leaves the tour.
+- **Manual controls:** `#tour-prev` / `#tour-next` buttons, clickable dots, and the
+  Left/Right arrow keys while the tour is in view all call the same jump function.
+- `overflow-anchor: none` on `body` (and `.tour`) keeps the phone and buttons from shifting
+  when the active card changes height in the left/right column.
+- `.tour` has enough top padding to clear the fixed navbar (`90px` on desktop,
+  `nav + 12px` on mobile), so the phone is fully visible at the section's resting position.
+- On screens up to 768px, `.tour-grid` becomes a centred column: phone row with arrows,
+  dots/counter, then the active card underneath with a top rule. Nothing is sticky and the
+  phone never overlaps a card.
+- Without JavaScript the first feature card remains visible and the phone shows the first
+  screenshot.
 
 To edit a beat, update the `steps` array in `src/pages/index.astro` and, if needed, reorder
 the matching entries in `Phone.astro` / `public/screens/`.
