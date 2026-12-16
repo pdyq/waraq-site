@@ -1,0 +1,257 @@
+---
+import QuranPage from './QuranPage.astro';
+import Icon from './Icon.astro';
+---
+
+<div class="phone-wrap">
+  <div class="phone" id="showcase-phone" data-theme="paper" data-screen="0" aria-hidden="true">
+    <span class="phone-key phone-key--action"></span>
+    <span class="phone-key phone-key--up"></span>
+    <span class="phone-key phone-key--down"></span>
+    <span class="phone-key phone-key--power"></span>
+
+    <div class="phone-screen">
+      <div class="statusbar">
+        <span class="status-time">9:41</span>
+        <span class="status-island"><i></i></span>
+        <span class="status-icons">
+          <svg viewBox="0 0 20 14" width="17" height="12" fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1" /><rect x="4.5" y="6.5" width="3" height="6.5" rx="1" /><rect x="9" y="3.5" width="3" height="9.5" rx="1" /><rect x="13.5" y="0.5" width="3" height="12.5" rx="1" /></svg>
+          <svg viewBox="0 0 18 14" width="15" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 5.2a11 11 0 0 1 15 0M4.2 8a7.2 7.2 0 0 1 9.6 0M7 10.8a3.2 3.2 0 0 1 4 0" /><circle cx="9" cy="12.8" r=".9" fill="currentColor" stroke="none" /></svg>
+          <svg viewBox="0 0 28 14" width="24" height="12" fill="none"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" /><rect x="2.8" y="2.8" width="18.2" height="8.4" rx="2" fill="currentColor" /><path d="M25.5 5v4" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </span>
+      </div>
+
+      <!-- 0 · Mushaf -->
+      <section class="screen screen--mushaf" data-screen="0">
+        <div class="mushaf-pad">
+          <QuranPage page={1} compact class="mushaf-phone-page" />
+        </div>
+        <div class="mushaf-hint">Tap once for controls</div>
+      </section>
+
+      <!-- 1 · Ayah sheet -->
+      <section class="screen screen--ayah" data-screen="1">
+        <div class="ayah-bg">
+          <QuranPage page={2} class="ayah-bg-page" />
+        </div>
+        <div class="ayah-bg-fade"></div>
+        <div class="ayah-sheet">
+          <div class="sheet-grip"></div>
+          <div class="sheet-head">
+            <div>
+              <div class="sheet-ref">Al-Baqarah · 2:255</div>
+              <div class="sheet-title">Ayah al-Kursi</div>
+            </div>
+            <span class="sheet-icon sheet-icon--gold"><Icon name="bookmark" size={17} /></span>
+          </div>
+          <p class="sheet-arabic" lang="ar" dir="rtl">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ</p>
+          <div class="sheet-divider"></div>
+          <div class="sheet-trans-head">
+            <span>Saheeh International</span>
+            <span class="sheet-trans-tag">Translation</span>
+          </div>
+          <p class="sheet-trans">Allah — there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep…</p>
+          <div class="sheet-actions">
+            <span class="chip-btn chip-btn--solid"><Icon name="play" size={11} /> Play</span>
+            <span class="chip-btn"><Icon name="copy" size={12} /> Copy</span>
+            <span class="chip-btn"><Icon name="share" size={12} /> Share</span>
+            <span class="chip-btn"><Icon name="bookmark" size={12} /> Save</span>
+          </div>
+          <div class="sheet-tafsir">
+            <div class="sheet-trans-head">
+              <span>Tafsir · As-Sa‘di</span>
+              <span class="sheet-trans-tag">Arabic</span>
+            </div>
+            <p class="sheet-tafsir-ar" lang="ar" dir="rtl">يُخْبِرُ تَعَالَى عَنْ نَفْسِهِ الْكَرِيمَةِ أَنَّهُ لَا إِلَهَ إِلَّا هُوَ، الْحَيُّ الَّذِي لَهُ الْحَيَاةُ الْكَامِلَةُ، الْقَيُّومُ الَّذِي قَامَ بِنَفْسِهِ وَقَامَ بِغَيْرِهِ.</p>
+          </div>
+          <div class="sheet-swipe">
+            <Icon name="chevron-left" size={13} />
+            <span>Swipe for next ayah</span>
+            <Icon name="chevron-right" size={13} />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Word by word -->
+      <section class="screen screen--words" data-screen="2">
+        <div class="app-screen">
+          <div class="app-top">
+            <span class="app-back"><Icon name="chevron-left" size={17} /></span>
+            <span class="app-top-title">Word by word</span>
+            <span class="app-top-ref">2:255</span>
+          </div>
+          <div class="word-hero">
+            <div class="word-count">Word 7 of 50</div>
+            <div class="word-arabic" lang="ar" dir="rtl">ٱلْقَيُّومُ</div>
+            <div class="word-translit">al-qayyūm</div>
+            <div class="word-meaning">the Sustainer of all that exists</div>
+          </div>
+          <div class="word-strip">
+            <div class="word-chip"><span lang="ar" dir="rtl">ٱللَّهُ</span><small>Allah</small></div>
+            <div class="word-chip"><span lang="ar" dir="rtl">لَآ</span><small>no</small></div>
+            <div class="word-chip"><span lang="ar" dir="rtl">إِلَٰهَ</span><small>god</small></div>
+            <div class="word-chip word-chip--active"><span lang="ar" dir="rtl">ٱلْقَيُّومُ</span><small>Sustainer</small></div>
+            <div class="word-chip"><span lang="ar" dir="rtl">لَا</span><small>not</small></div>
+          </div>
+          <div class="grammar-card">
+            <div class="card-eyebrow">Quranic Arabic Corpus <span>Morphology</span></div>
+            <div class="grammar-tags">
+              <span>Noun</span><span>Definite</span><span>Nominative</span><span>Adjective</span>
+            </div>
+            <p>From <em>qāma</em> — to stand. The One who sustains and upholds all that exists.</p>
+          </div>
+          <div class="word-extra">
+            <div class="we-row"><span>Root</span><strong lang="ar" dir="rtl">ق و م</strong><small>to stand, rise</small></div>
+            <div class="we-row"><span>Pattern</span><strong>fayʿūl</strong><small>intensive adjective</small></div>
+          </div>
+          <div class="word-nav">
+            <span><Icon name="chevron-left" size={14} /> Previous</span>
+            <span>Next <Icon name="chevron-right" size={14} /></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Tajweed -->
+      <section class="screen screen--tajweed" data-screen="3">
+        <div class="tajweed-pad">
+          <div class="tajweed-frame">
+            <div class="tajweed-topline">
+              <span class="tajweed-kicker">Al-Baqarah · 2:255</span>
+              <span class="tajweed-toggle"><i></i> Tajweed on</span>
+            </div>
+            <p class="q-text tajweed-text" lang="ar" dir="rtl">
+              ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ <span class="tj tj-madda">ٱلْقَيُّومُ</span> ۚ <span class="tj tj-qalaqah">لَا تَأْخُذُهُۥ</span> <span class="tj tj-ghunnah">سِنَةٌۭ وَلَا نَوْمٌۭ</span> ۚ <span class="tj tj-idgham">لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ</span> <span class="tj tj-ikhafa">وَمَا فِى ٱلْأَرْضِ</span> ۗ <span class="tj tj-iqlab">مَن ذَا ٱلَّذِى</span> <span class="tj tj-silent">يَشْفَعُ</span> عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ <span class="tj tj-madda">وَسِعَ كُرْسِيُّهُ</span> ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ
+            </p>
+          </div>
+          <div class="tajweed-legend">
+            <div class="legend-head">
+              <span>Tajweed key</span>
+              <span class="legend-count">6 of 9 rules</span>
+            </div>
+            <div class="legend-grid">
+              <span><i class="d-madda"></i>Madd</span>
+              <span><i class="d-ghunnah"></i>Ghunnah</span>
+              <span><i class="d-qalaqah"></i>Qalqalah</span>
+              <span><i class="d-idgham"></i>Idgham</span>
+              <span><i class="d-ikhafa"></i>Ikhfa</span>
+              <span><i class="d-iqlab"></i>Iqlab</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Recitation -->
+      <section class="screen screen--recite" data-screen="4">
+        <div class="app-screen">
+          <div class="app-top">
+            <span class="app-back"><Icon name="chevron-left" size={17} /></span>
+            <span class="app-top-title">Now reciting</span>
+            <span class="app-top-ref">Al-Baqarah</span>
+          </div>
+          <div class="follow-card">
+            <div class="follow-ref"><span class="pulse-dot"></span> 2:255 · Follow the page</div>
+            <p class="follow-ayah" lang="ar" dir="rtl">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ <span class="lit">ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ</span></p>
+          </div>
+          <div class="disc-wrap">
+            <div class="disc">
+              <div class="disc-grooves"></div>
+              <div class="disc-label"><span lang="ar" dir="rtl">البقرة</span><small>٢٥٥</small></div>
+            </div>
+          </div>
+          <div class="track-title">Al-Baqarah · Ayah 255</div>
+          <div class="track-sub">Mishary Rashid Alafasy</div>
+          <div class="progress"><span></span><i></i></div>
+          <div class="times"><span>1:42</span><span>4:08</span></div>
+          <div class="controls">
+            <span class="ctrl-sm"><Icon name="skip-back" size={18} /></span>
+            <span class="ctrl-play"><Icon name="pause" size={21} /></span>
+            <span class="ctrl-sm"><Icon name="skip-forward" size={18} /></span>
+            <span class="ctrl-sm ctrl-trash"><Icon name="trash" size={16} /></span>
+          </div>
+          <div class="up-next">
+            <span class="up-next-art"><i></i></span>
+            <span class="up-next-text"><small>Up next</small><strong>Al-Baqarah · Ayah 256</strong></span>
+            <Icon name="chevron-right" size={15} />
+          </div>
+          <div class="player-foot">
+            <span>Range 2:255 – 2:257</span>
+            <span>Background playback</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Downloads -->
+      <section class="screen screen--downloads" data-screen="5">
+        <div class="app-screen">
+          <div class="app-top">
+            <span class="app-back"><Icon name="chevron-left" size={17} /></span>
+            <span class="app-top-title">Downloads</span>
+            <span class="app-top-action">Done</span>
+          </div>
+          <div class="dl-tabs">
+            <span class="active">Translation</span>
+            <span>Tafsir</span>
+            <span>Recitation</span>
+          </div>
+          <div class="dl-selectbar">
+            <span class="dl-selected">3 selected</span>
+            <span class="dl-tools">
+              <Icon name="cloud-download" size={16} />
+              <Icon name="trash" size={16} />
+              <Icon name="close" size={16} />
+            </span>
+          </div>
+          <div class="dl-list">
+            <div class="dl-row">
+              <span class="check check--on"><Icon name="check" size={11} /></span>
+              <span class="dl-num" lang="ar" dir="rtl">١</span>
+              <span class="dl-name"><strong>Al-Fatiha</strong><small>7 ayahs</small></span>
+              <span class="dl-status dl-status--done"><Icon name="check-circle" size={15} /> Saved</span>
+            </div>
+            <div class="dl-row dl-row--progress">
+              <span class="check check--on"><Icon name="check" size={11} /></span>
+              <span class="dl-num" lang="ar" dir="rtl">٢</span>
+              <span class="dl-name"><strong>Al-Baqarah</strong><small>286 ayahs · downloading</small></span>
+              <span class="dl-pct">64%</span>
+              <span class="dl-bar"><i></i></span>
+            </div>
+            <div class="dl-row">
+              <span class="check check--on"><Icon name="check" size={11} /></span>
+              <span class="dl-num" lang="ar" dir="rtl">٣</span>
+              <span class="dl-name"><strong>Ali 'Imran</strong><small>200 ayahs</small></span>
+              <span class="dl-status"><Icon name="cloud-download" size={15} /> Get</span>
+            </div>
+            <div class="dl-row">
+              <span class="check"></span>
+              <span class="dl-num" lang="ar" dir="rtl">٤</span>
+              <span class="dl-name"><strong>An-Nisa</strong><small>176 ayahs</small></span>
+              <span class="dl-status dl-status--done"><Icon name="check-circle" size={15} /> Saved</span>
+            </div>
+            <div class="dl-row">
+              <span class="check"></span>
+              <span class="dl-num" lang="ar" dir="rtl">٥</span>
+              <span class="dl-name"><strong>Al-Ma'idah</strong><small>120 ayahs</small></span>
+              <span class="dl-status"><Icon name="cloud-download" size={15} /> Get</span>
+            </div>
+            <div class="dl-row">
+              <span class="check"></span>
+              <span class="dl-num" lang="ar" dir="rtl">٦</span>
+              <span class="dl-name"><strong>Al-An'am</strong><small>165 ayahs</small></span>
+              <span class="dl-status"><Icon name="cloud-download" size={15} /> Get</span>
+            </div>
+            <div class="dl-row dl-row--fade">
+              <span class="check"></span>
+              <span class="dl-num" lang="ar" dir="rtl">٧</span>
+              <span class="dl-name"><strong>Al-A'raf</strong><small>206 ayahs</small></span>
+              <span class="dl-status"><Icon name="cloud-download" size={15} /> Get</span>
+            </div>
+          </div>
+          <div class="dl-footer">
+            <span>Translation · Saheeh International</span>
+            <span class="dl-auto"><Icon name="sync" size={12} /> Auto-synced weekly</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

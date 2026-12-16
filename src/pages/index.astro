@@ -1,0 +1,607 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import ThemeGlyph from '../components/ThemeGlyph.astro';
+import QuranPage from '../components/QuranPage.astro';
+import Phone from '../components/Phone.astro';
+
+const repo = 'https://github.com/pdyq/Waraq';
+const releases = `${repo}/releases`;
+const issues = `${repo}/issues`;
+const privacy = 'https://waraq-qf.pdyq.fyi/privacy';
+
+const steps = [
+  {
+    label: 'The page',
+    side: 'left',
+    word: 'اِقْرَأْ',
+    title: 'Open. And it’s just the page.',
+    body: 'Waraq opens straight onto the KFGQPC Madani mushaf — no feed, no dashboard, no noise. One tap brings the controls back; another lets them disappear.',
+    bullets: [
+      'KFGQPC Madani mushaf in crisp vector, Hafs',
+      'Jump by surah, juz, page or ayah',
+      'Single page in portrait, two-page spread in landscape',
+    ],
+  },
+  {
+    label: 'Ayah sheet',
+    side: 'right',
+    word: 'آيَة',
+    title: 'Hold an ayah. Everything opens.',
+    body: 'Long-press any ayah for translation and tafsir without leaving the page. Swipe between neighbours; double-tap for word-by-word.',
+    bullets: [
+      'Translation in Saheeh International',
+      'Tafsir in Arabic and English',
+      'Copy, share, bookmark or play — without losing your place',
+    ],
+  },
+  {
+    label: 'Word by word',
+    side: 'left',
+    word: 'كَلِمَة',
+    title: 'Every word, unpacked.',
+    body: 'Move through the ayah word by word: Arabic, transliteration, meaning, and the morphology behind it from the Quranic Arabic Corpus.',
+    bullets: [
+      'Word-by-word in several languages',
+      'Grammar labels from QAC morphology',
+      'Highlighted word held in context across the ayah',
+    ],
+  },
+  {
+    label: 'Tajweed',
+    side: 'right',
+    word: 'تَجْوِيد',
+    title: 'Tajweed, made visible.',
+    body: 'Colour-coded rules right on the mushaf and inside the ayah sheet. Turn them on when you want to study; off when you simply want to read.',
+    bullets: [
+      'Nine rule groups, tuned for paper and dark themes',
+      'Master and page-level toggles',
+      'Built-in colour guide in one tap',
+    ],
+  },
+  {
+    label: 'Recitation',
+    side: 'left',
+    word: 'تَرْتِيل',
+    title: 'Recite with the page.',
+    body: 'Play a whole surah, a range, or a single ayah. The page follows the reciter, line by line, while the lock screen keeps the controls close.',
+    bullets: [
+      'A choice of reciters, verse-by-verse follow',
+      'Background playback and lock-screen controls',
+      'Resumes exactly where you paused',
+    ],
+  },
+  {
+    label: 'Offline',
+    side: 'right',
+    word: 'اِحْفَظ',
+    title: 'Take it offline.',
+    body: 'Keep translations, tafsir and recitations on your device. Content Sync quietly refreshes what you have chosen, as often as you like.',
+    bullets: [
+      'Download by surah or in bulk, delete anytime',
+      'One place for translation, tafsir and audio',
+      'Auto-sync daily, weekly, monthly — or never',
+    ],
+  },
+];
+
+const themeOptions = [
+  {
+    id: 'paper',
+    name: 'Daylight',
+    glyph: 'sun',
+    desc: 'Warm paper and ink. Made for long reading in good light.',
+    hint: 'Warm paper · default',
+  },
+  {
+    id: 'sepia',
+    name: 'Sunset',
+    glyph: 'sunset',
+    desc: 'Soft sepia. Easier on the eyes when the room turns golden.',
+    hint: 'Soft sepia · low glare',
+  },
+  {
+    id: 'evening',
+    name: 'Evening',
+    glyph: 'moon-horizon',
+    desc: 'Dark sepia. Low light without losing the warmth of the page.',
+    hint: 'Dark sepia · warm night',
+  },
+  {
+    id: 'night',
+    name: 'Midnight',
+    glyph: 'moon',
+    desc: 'True black OLED. The page recedes; the words stay.',
+    hint: 'True black · OLED',
+  },
+];
+---
+
+<Base>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <Logo />
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#story">The story</a>
+        <a href="#themes">Themes</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" href={repo} target="_blank" rel="noopener" aria-label="Waraq on GitHub">
+          <Icon name="github" size={19} />
+        </a>
+        <a class="btn btn--primary btn--small nav-cta" href="#download">Get the app</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="nav-toggle-open"><Icon name="menu" size={22} /></span>
+          <span class="nav-toggle-close"><Icon name="close" size={22} /></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge">
+            <span class="badge-dot"></span>
+            A mushaf-first Quran reader
+            <span class="badge-sep"></span>
+            v0.1.1 beta
+          </span>
+          <h1>The mushaf,<br /><em>first.</em></h1>
+          <p class="hero-lede">
+            A quiet, complete Quran reader for Android and iOS. It opens on the page — then gives you translation, tafsir, word-by-word grammar, tajweed and recitation only when you ask.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn--primary btn--large" href="#download">
+              <Icon name="arrow-down" size={18} /> Get Waraq for Android
+            </a>
+            <a class="btn btn--ghost btn--large" href="#download">
+              <Icon name="apple" size={17} /> iPhone &amp; iPad
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li><Icon name="check" size={15} /> Free &amp; open source</li>
+            <li><Icon name="check" size={15} /> No accounts, no ads</li>
+            <li><Icon name="check" size={15} /> Works offline</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-halo"></div>
+          <div class="hero-ring"></div>
+          <div class="hero-pages">
+            <div class="hero-page hero-page--left">
+              <QuranPage page={1} compact />
+            </div>
+            <div class="hero-page hero-page--right">
+              <QuranPage page={2} />
+            </div>
+          </div>
+          <div class="float-chip float-chip--tajweed">
+            <span class="chip-dots"><i></i><i></i><i></i><i></i></span>
+            <span>Tajweed</span>
+            <small>On</small>
+          </div>
+          <div class="float-chip float-chip--follow">
+            <span class="chip-play"><Icon name="play" size={10} /></span>
+            <span>Following · 2:255</span>
+          </div>
+          <div class="float-chip float-chip--tafsir">
+            <span class="chip-book"><Icon name="bookmark" size={13} /></span>
+            <span>Tafsir · As-Sa‘di</span>
+          </div>
+          <div class="hero-seal">
+            <span>Hafs</span>
+            <i></i>
+            <span>Madani</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap hero-foot">
+        <a class="hero-scroll" href="#story">
+          <span>Scroll to see it in motion</span>
+          <i></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="story-intro" id="story">
+      <div class="wrap story-intro-inner reveal">
+        <span class="eyebrow">The reading experience</span>
+        <h2>Less app. <em>More mushaf.</em></h2>
+        <p>Keep scrolling. The phone stays with you while the page makes room for whatever you need next.</p>
+      </div>
+    </section>
+
+    <section class="story" id="story-tour" aria-label="A tour of Waraq">
+      <div class="story-stage" id="story-stage" data-step="0">
+        <div class="stage-bg" aria-hidden="true">
+          <span class="stage-orb"></span>
+          <span class="stage-pattern"></span>
+          <span class="stage-word" id="stage-word" lang="ar" dir="rtl">اِقْرَأْ</span>
+        </div>
+        <div class="wrap stage-top">
+          <span class="stage-kicker"><i></i> A tour of Waraq</span>
+          <div class="stage-progress" aria-hidden="true">
+            <span id="story-index">01</span>
+            <span class="stage-track"><i id="story-progress"></i></span>
+            <span>06</span>
+          </div>
+        </div>
+
+        <div class="stage-phone">
+          <div class="stage-phone-aura" aria-hidden="true"></div>
+          <Phone />
+        </div>
+
+        <div class="wrap stage-foot">
+          <span class="stage-hint" id="stage-hint">Keep scrolling</span>
+          <div class="stage-dots" id="story-dots" aria-hidden="true">
+            {steps.map((_, i) => <button type="button" data-step={i} aria-label={`Go to step ${i + 1}`} class={i === 0 ? 'is-active' : ''}></button>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="story-steps" id="story-steps">
+        {steps.map((step, i) => (
+          <article class:list={['story-step', { 'is-active': i === 0 }]} data-step={i} data-side={step.side} data-word={step.word}>
+            <div class="step-card">
+              <div class="step-meta">
+                <span class="step-num">0{i + 1}</span>
+                <span class="step-rule"></span>
+                <span class="step-label">{step.label}</span>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <ul class="step-list">
+                {step.bullets.map((bullet) => (
+                  <li><span class="step-check"><Icon name="check" size={12} /></span>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="themes" id="themes" data-theme="paper">
+      <div class="themes-pattern" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="themes-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--light">Four themes</span>
+            <h2>One page.<br /><em>Four kinds of light.</em></h2>
+          </div>
+          <p>From warm daylight paper to true-black OLED for midnight reading. Same mushaf, same careful ink — choose the light that suits the hour.</p>
+        </div>
+
+        <div class="themes-grid">
+          <div class="theme-controls reveal" role="group" aria-label="Choose a reading theme">
+            {themeOptions.map((option, i) => (
+              <button
+                type="button"
+                class:list={['theme-option', `theme-option--${option.id}`, { 'is-active': i === 0 }]}
+                data-theme-option={option.id}
+                data-theme-name={option.name}
+                data-theme-desc={option.desc}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                <span class="theme-glyph"><ThemeGlyph name={option.glyph} /></span>
+                <span class="theme-text">
+                  <strong>{option.name}</strong>
+                  <small>{option.hint}</small>
+                </span>
+                <span class="theme-swatch" aria-hidden="true"><i></i><i></i></span>
+              </button>
+            ))}
+            <div class="theme-quote">
+              <span class="quote-mark">“</span>
+              <p>The colour lives on the page. Chrome stays quiet, legible, and out of the way.</p>
+            </div>
+          </div>
+
+          <div class="theme-frame reveal">
+            <div class="frame-bar">
+              <div class="frame-loc"><span class="frame-dot"></span><span>Al-Fatiha · Juz 1</span></div>
+              <div class="frame-mode">
+                <span class="frame-glyph">
+                  <span data-glyph="paper"><ThemeGlyph name="sun" /></span>
+                  <span data-glyph="sepia"><ThemeGlyph name="sunset" /></span>
+                  <span data-glyph="evening"><ThemeGlyph name="moon-horizon" /></span>
+                  <span data-glyph="night"><ThemeGlyph name="moon" /></span>
+                </span>
+                <span id="frame-theme-name">Daylight</span>
+              </div>
+            </div>
+            <div class="spread">
+              <div class="spread-page"><QuranPage page={1} compact /></div>
+              <div class="spread-page"><QuranPage page={2} /></div>
+            </div>
+            <div class="frame-foot">
+              <span id="frame-desc">Warm paper and ink. Made for long reading in good light.</span>
+              <span class="frame-page">Page 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Everything else</span>
+          <h2>Quietly in its place.</h2>
+          <p>No badges begging for attention. Just the details that make daily reading feel effortless.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-card--search reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Search &amp; jump</span>
+              <h3>Find a word, a page, a place.</h3>
+              <p>Search the Arabic text or your translations, or leap straight to a surah, juz, page or ayah.</p>
+            </div>
+            <div class="bento-visual search-visual" aria-hidden="true">
+              <div class="search-box">
+                <Icon name="search" size={16} />
+                <span lang="ar" dir="rtl">ٱلْقَيُّومُ</span>
+                <kbd>⌘K</kbd>
+              </div>
+              <div class="search-result">
+                <span class="sr-ref">2:255</span>
+                <span class="sr-ar" lang="ar" dir="rtl">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ</span>
+              </div>
+              <div class="search-result search-result--muted">
+                <span class="sr-ref">3:2</span>
+                <span class="sr-ar" lang="ar" dir="rtl">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ</span>
+              </div>
+              <div class="search-chips"><span>Surah</span><span>Juz</span><span>Page</span><span>Ayah</span></div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--spread reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Two-page spread</span>
+              <h3>Turn the phone sideways.</h3>
+              <p>Landscape phones and tablets open into a true Madani spread, with pages turning right to left.</p>
+            </div>
+            <div class="bento-visual spread-visual" aria-hidden="true">
+              <div class="mini-page mini-page--left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mini-page mini-page--right"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--bookmarks reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Bookmarks</span>
+              <h3>Never lose your place.</h3>
+              <p>Keep the ayahs that stay with you. Reorder them, swipe to remove, and return in a tap.</p>
+            </div>
+            <div class="bento-visual bookmarks-visual" aria-hidden="true">
+              <div class="bm-row"><span class="bm-ribbon"></span><span><strong>2:255</strong><small>Al-Baqarah</small></span><Icon name="chevron-right" size={15} /></div>
+              <div class="bm-row"><span class="bm-ribbon bm-ribbon--clay"></span><span><strong>18:10</strong><small>Al-Kahf</small></span><Icon name="chevron-right" size={15} /></div>
+              <div class="bm-row"><span class="bm-ribbon bm-ribbon--sage"></span><span><strong>94:5</strong><small>Ash-Sharh</small></span><Icon name="chevron-right" size={15} /></div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--sync reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Content Sync</span>
+              <h3>Fresh, without the fuss.</h3>
+              <p>Translations, tafsir and recitations refresh automatically — daily, weekly, monthly, or only when you ask.</p>
+            </div>
+            <div class="bento-visual sync-visual" aria-hidden="true">
+              <div class="sync-ring">
+                <svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="33" /><circle class="sync-arc" cx="40" cy="40" r="33" /></svg>
+                <span><Icon name="sync" size={22} /></span>
+              </div>
+              <div class="sync-info">
+                <strong>Synced just now</strong>
+                <small>Saheeh International · As-Sa‘di</small>
+                <div class="sync-pills"><span>Daily</span><span class="on">Weekly</span><span>Never</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--language reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Arabic &amp; English</span>
+              <h3>Your language, both ways.</h3>
+              <p>The whole interface follows your choice — reading, setting, and asking — with more languages on the way.</p>
+            </div>
+            <div class="bento-visual lang-visual" aria-hidden="true">
+              <div class="lang-orb lang-orb--en"><span>EN</span><small>English</small></div>
+              <span class="lang-swap"><Icon name="sync" size={16} /></span>
+              <div class="lang-orb lang-orb--ar"><span lang="ar" dir="rtl">ع</span><small>العربية</small></div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--share reveal">
+            <div class="bento-copy">
+              <span class="card-tag">Copy &amp; share</span>
+              <h3>Share it whole, or just the part you need.</h3>
+              <p>Copy the ayah alone, or with translation and tafsir. Send it anywhere with one tap.</p>
+            </div>
+            <div class="bento-visual share-visual" aria-hidden="true">
+              <div class="share-sheet">
+                <div class="share-sheet-head"><span class="sr-ref">2:255</span><span class="share-sheet-tag">Copy sheet</span></div>
+                <div class="share-sheet-ar" lang="ar" dir="rtl">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ</div>
+                <div class="share-options"><span class="on">Ayah</span><span>Translation</span><span>Tafsir</span></div>
+                <div class="share-buttons"><span><Icon name="copy" size={13} /> Copy</span><span><Icon name="share" size={13} /> Share</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--open reveal">
+            <div class="bento-copy">
+              <span class="card-tag card-tag--light">Open &amp; private</span>
+              <h3>Free to read. Free to own.</h3>
+              <p>Waraq is free software under GPL-3.0. No accounts, no ads, no tracking — your reading stays on your device, and the source stays open for everyone.</p>
+              <div class="open-actions">
+                <a class="btn btn--cream btn--small" href={repo} target="_blank" rel="noopener"><Icon name="github" size={16} /> View source</a>
+                <a class="text-link text-link--light" href={privacy} target="_blank" rel="noopener">Read the privacy policy <Icon name="arrow-up-right" size={14} /></a>
+              </div>
+            </div>
+            <div class="open-art" aria-hidden="true">
+              <div class="open-license"><span>GPL-3.0</span><small>Free software</small></div>
+              <div class="open-shield"><Icon name="shield" size={38} /></div>
+              <code>git clone github.com/pdyq/Waraq</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse-band" aria-label="Quran 17:9">
+      <div class="verse-pattern" aria-hidden="true"></div>
+      <div class="wrap verse-inner reveal">
+        <p class="verse-ar" lang="ar" dir="rtl">إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ</p>
+        <p class="verse-en">“Indeed, this Qur’an guides to that which is most suitable.”</p>
+        <span class="verse-ref">Al-Isra · 17:9</span>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="wrap">
+        <div class="download-head reveal">
+          <span class="eyebrow">Download</span>
+          <h2>Begin with <em>the page.</em></h2>
+          <p>Waraq is in open beta for Android and iOS. Both builds live on GitHub Releases — with checksums, source and every earlier version.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card download-card--android reveal">
+            <div class="dl-card-top">
+              <span class="platform-icon"><Icon name="android" size={27} /></span>
+              <span class="platform-pill">Android</span>
+            </div>
+            <h3>Android</h3>
+            <p class="dl-card-lede">Signed release APK, ready to install. Android 8.0 or newer.</p>
+            <ul class="dl-card-list">
+              <li><Icon name="check" size={14} /> Signed with the Waraq release key</li>
+              <li><Icon name="check" size={14} /> SHA-256 checksum included</li>
+              <li><Icon name="check" size={14} /> Android 8.0 (API 26) and above</li>
+            </ul>
+            <a class="btn btn--cream btn--wide" href={releases} target="_blank" rel="noopener">
+              <Icon name="arrow-down" size={17} /> Download the APK
+            </a>
+            <a class="text-link text-link--light dl-card-link" href={releases} target="_blank" rel="noopener">
+              Builds &amp; checksums on GitHub <Icon name="external" size={14} />
+            </a>
+          </article>
+
+          <article class="download-card download-card--ios reveal">
+            <div class="dl-card-top">
+              <span class="platform-icon platform-icon--dark"><Icon name="apple" size={26} /></span>
+              <span class="platform-pill platform-pill--dark">iPhone &amp; iPad</span>
+            </div>
+            <h3>iOS</h3>
+            <p class="dl-card-lede">Unsigned IPA for sideloading. iOS 15 or newer.</p>
+            <ul class="dl-card-list">
+              <li><Icon name="check" size={14} /> Sideload with AltStore, Sideloadly or Xcode</li>
+              <li><Icon name="check" size={14} /> Uses your own Apple ID — not an App Store build</li>
+              <li><Icon name="check" size={14} /> Or build from source with FVM</li>
+            </ul>
+            <a class="btn btn--dark btn--wide" href={releases} target="_blank" rel="noopener">
+              <Icon name="arrow-down" size={17} /> Download the IPA
+            </a>
+            <a class="text-link dl-card-link" href={`${repo}#development`} target="_blank" rel="noopener">
+              Build it yourself from source <Icon name="external" size={14} />
+            </a>
+          </article>
+        </div>
+
+        <div class="download-note reveal">
+          <span><Icon name="shield" size={16} /> Free forever · no account · no ads</span>
+          <span class="note-dot"></span>
+          <span>GPL-3.0 licensed</span>
+          <span class="note-dot"></span>
+          <span>Quran data by Quran Foundation</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">Questions</span>
+          <h2>Good to <em>know.</em></h2>
+          <p>Something else on your mind? Open an issue on GitHub — feedback shapes every beta.</p>
+          <a class="text-link" href={issues} target="_blank" rel="noopener">Ask on GitHub <Icon name="arrow-up-right" size={14} /></a>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Is Waraq really free? <span class="faq-icon"><Icon name="chevron-down" size={17} /></span></summary>
+            <div class="faq-answer"><p>Yes. Waraq is free software under GPL-3.0, with no accounts, ads or subscriptions. Content is delivered through our own proxy of the Quran Foundation Content API; your reading stays on your device.</p></div>
+          </details>
+          <details>
+            <summary>Why is the iPhone build an IPA? <span class="faq-icon"><Icon name="chevron-down" size={17} /></span></summary>
+            <div class="faq-answer"><p>We are not shipping store releases yet. The unsigned IPA is meant for sideloading with AltStore, Sideloadly or Xcode using your own Apple ID, or you can build the app from source with FVM and Xcode.</p></div>
+          </details>
+          <details>
+            <summary>Does it work offline? <span class="faq-icon"><Icon name="chevron-down" size={17} /></span></summary>
+            <div class="faq-answer"><p>The mushaf and search are bundled with the app. Translations, tafsir and recitations can be downloaded by surah or in bulk, and Content Sync keeps what you have chosen up to date — daily, weekly, monthly, or only when you ask.</p></div>
+          </details>
+          <details>
+            <summary>Where does the content come from? <span class="faq-icon"><Icon name="chevron-down" size={17} /></span></summary>
+            <div class="faq-answer"><p>Translations, tafsir, word-by-word and audio come from the Quran Foundation Content API. The Madani mushaf pages are from Quran Engine (KFGQPC, CC BY 4.0), letter layers from DigitalKhatt (MIT), and grammar from the Quranic Arabic Corpus (GPL-3.0). Full credits are in the app and in the footer below.</p></div>
+          </details>
+          <details>
+            <summary>What about my privacy? <span class="faq-icon"><Icon name="chevron-down" size={17} /></span></summary>
+            <div class="faq-answer"><p>There are no analytics, no tracking and no account. Bookmarks, settings, downloads and reading position live on your device. Read the full <a href={privacy} target="_blank" rel="noopener">privacy policy</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-pattern" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <Logo />
+          <p>The mushaf, first.<br />A quiet Quran reader for Android and iOS.</p>
+        </div>
+        <div class="footer-ar" aria-hidden="true" lang="ar" dir="rtl">وَرَق</div>
+        <div class="footer-cols">
+          <div>
+            <span>Explore</span>
+            <a href="#story">The story</a>
+            <a href="#themes">Themes</a>
+            <a href="#features">Features</a>
+            <a href="#download">Download</a>
+          </div>
+          <div>
+            <span>Project</span>
+            <a href={repo} target="_blank" rel="noopener">Source on GitHub</a>
+            <a href={releases} target="_blank" rel="noopener">Releases</a>
+            <a href={issues} target="_blank" rel="noopener">Feedback &amp; issues</a>
+            <a href={privacy} target="_blank" rel="noopener">Privacy</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <p><strong>Attribution.</strong> Quran data provided by <a href="https://quran.foundation/" target="_blank" rel="noopener">Quran Foundation</a>. Mushaf pages: King Fahd Glorious Quran Printing Complex Madani mushaf (Hafs, 1441 AH), vector pages from <a href="https://quran.ws/" target="_blank" rel="noopener">Quran Engine</a>, CC BY 4.0. Letter layers by <a href="https://github.com/DigitalKhatt/medinamushafanalyzer" target="_blank" rel="noopener">DigitalKhatt</a> (MIT). Grammar: Quranic Arabic Corpus morphology v0.4 (GPL-3.0, © Kais Dukes, <a href="http://corpus.quran.com" target="_blank" rel="noopener">corpus.quran.com</a>). Fonts: Amiri and Amiri Quran (SIL OFL 1.1), Newsreader and Inter (SIL OFL 1.1). Waraq is licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {new Date().getFullYear()} Waraq · Built with care, in the open.</span>
+        <span class="footer-basmala" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</Base>

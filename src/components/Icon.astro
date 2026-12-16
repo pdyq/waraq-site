@@ -1,0 +1,53 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+}
+
+const { name, class: className, size = 20 } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'arrow-right' && <><path d="M5 12h14M13 6l6 6-6 6" /></>}
+  {name === 'arrow-down' && <><path d="M12 5v14M6 13l6 6 6-6" /></>}
+  {name === 'arrow-up-right' && <><path d="M7 17 17 7M8 7h9v9" /></>}
+  {name === 'chevron-down' && <><path d="m6 9 6 6 6-6" /></>}
+  {name === 'chevron-right' && <><path d="m9 6 6 6-6 6" /></>}
+  {name === 'chevron-left' && <><path d="m15 6-6 6 6 6" /></>}
+  {name === 'check' && <><path d="m5 12.5 4.5 4.5L19 7.5" /></>}
+  {name === 'menu' && <><path d="M4 7h16M4 12h16M4 17h16" /></>}
+  {name === 'close' && <><path d="m6 6 12 12M18 6 6 18" /></>}
+  {name === 'github' && <><path d="M9 19c-4.3 1.4-4.3-2.2-6-2.7m12 5.2v-3.2c0-.9.1-1.3-.4-1.8 2.8-.3 5.9-1.4 5.9-6.3a4.9 4.9 0 0 0-1.3-3.4 4.6 4.6 0 0 0-.1-3.4S17.6 3 15.1 4.6a12.4 12.4 0 0 0-6.2 0C6.4 3 4.9 3.4 4.9 3.4a4.6 4.6 0 0 0-.1 3.4A4.9 4.9 0 0 0 3.5 10.2c0 4.9 3.1 6 5.9 6.3-.5.5-.5 1-.4 1.8V21.5" /></>}
+  {name === 'android' && <><path d="M5 10.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-3 0v-5A1.5 1.5 0 0 1 5 10.5Zm14 0a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-3 0v-5a1.5 1.5 0 0 1 1.5-1.5ZM7 10h10v7a1 1 0 0 1-1 1h-1v3a1.5 1.5 0 0 1-3 0v-3h-1v3a1.5 1.5 0 0 1-3 0v-3H8a1 1 0 0 1-1-1v-7Zm1.8-7.1 1.1 2a6.6 6.6 0 0 1 4.2 0l1.1-2M9.5 6.4h.01M14.5 6.4h.01" /></>}
+  {name === 'apple' && <><path d="M16.2 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3.1-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.9-3.8ZM14 5.9c.6-.8 1.1-1.9 1-3-1 0-2.2.6-2.9 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3Z" fill="currentColor" stroke="none" /></>}
+  {name === 'play' && <><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none" /></>}
+  {name === 'pause' && <><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" /><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" /></>}
+  {name === 'skip-back' && <><path d="M6 5v14M18 6l-9 6 9 6V6Z" fill="currentColor" stroke="none" /></>}
+  {name === 'skip-forward' && <><path d="M18 5v14M6 6l9 6-9 6V6Z" fill="currentColor" stroke="none" /></>}
+  {name === 'copy' && <><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" /></>}
+  {name === 'share' && <><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" /></>}
+  {name === 'bookmark' && <><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1Z" /></>}
+  {name === 'search' && <><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></>}
+  {name === 'globe' && <><circle cx="12" cy="12" r="8.5" /><path d="M3.7 12h16.6M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5Z" /></>}
+  {name === 'shield' && <><path d="M12 3.5 5 6v5.3c0 4.2 3 7.6 7 9.2 4-1.6 7-5 7-9.2V6l-7-2.5Z" /><path d="m9 12 2.1 2.1L15.2 10" /></>}
+  {name === 'sync' && <><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6.3 8.1A7 7 0 0 1 19 10M4.9 14A7 7 0 0 0 17.7 15.9" /></>}
+  {name === 'cloud-download' && <><path d="M7 17.5a4.2 4.2 0 0 1-.5-8.4 5.5 5.5 0 0 1 10.6-1.2A4.8 4.8 0 0 1 17 17.5" /><path d="M12 11v8M9 16l3 3 3-3" /></>}
+  {name === 'check-circle' && <><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.2 2.4 2.4 4.7-5" /></>}
+  {name === 'sparkle' && <><path d="M12 3.5c.7 4.7 2.8 6.8 7.5 7.5-4.7.7-6.8 2.8-7.5 7.5-.7-4.7-2.8-6.8-7.5-7.5 4.7-.7 6.8-2.8 7.5-7.5Z" /></>}
+  {name === 'trash' && <><path d="M5 7h14M10 7V5h4v2M8 10v7M12 10v7M16 10v7M6.5 7l.8 12h9.4l.8-12" /></>}
+  {name === 'external' && <><path d="M14 5h5v5M19 5l-8 8M11 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V13" /></>}
+  {name === 'phone' && <><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></>}
+  {name === 'layers' && <><path d="m12 4 8 4-8 4-8-4 8-4ZM4 12l8 4 8-4M4 16l8 4 8-4" /></>}
+</svg>

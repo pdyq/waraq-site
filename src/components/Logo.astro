@@ -1,0 +1,14 @@
+---
+interface Props {
+  href?: string;
+  compact?: boolean;
+}
+
+const { href = '#top', compact = false } = Astro.props;
+---
+
+<a class:list={['brand', { 'brand--compact': compact }]} href={href} aria-label="Waraq — back to top">
+  <img class="brand-mark" src="/app-icon.webp" width="38" height="38" alt="" />
+  <span class="brand-word">Waraq</span>
+  <span class="brand-ar" lang="ar" dir="rtl">ورق</span>
+</a>

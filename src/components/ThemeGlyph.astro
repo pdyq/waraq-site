@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: 'sun' | 'sunset' | 'moon-horizon' | 'moon';
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const maskId = `mh-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+{name === 'sun' && (
+  <svg class={className} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="9" cy="9" r="2.9" fill="currentColor" />
+    <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M9 2v2.1M9 13.9V16M2 9h2.1M13.9 9H16M4.05 4.05l1.48 1.48M12.47 12.47l1.48 1.48M13.95 4.05l-1.48 1.48M5.53 12.47l-1.48 1.48" />
+    </g>
+  </svg>
+)}
+
+{name === 'sunset' && (
+  <svg class={className} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <path d="M2 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M5.5 12.4a3.5 3.5 0 0 1 7 0Z" fill="currentColor" />
+    <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <path d="M9 5.7V4.2M4.6 7.3 3.5 6.2M13.4 7.3l1.1-1.1" />
+    </g>
+  </svg>
+)}
+
+{name === 'moon-horizon' && (
+  <svg class={className} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <path d="M2 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+      <rect width="18" height="18" fill="white" />
+      <circle cx="11.5" cy="6.7" r="3.8" fill="black" />
+    </mask>
+    <circle cx="9.2" cy="8" r="4.5" fill="currentColor" mask={`url(#${maskId})`} />
+  </svg>
+)}
+
+{name === 'moon' && (
+  <svg class={className} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="8.1" cy="9.7" r="4.2" fill="currentColor" />
+    <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+      <path d="M13.7 2.3v4.2M11.6 4.4h4.2" />
+    </g>
+    <circle cx="4.7" cy="4.7" r=".8" fill="currentColor" />
+    <circle cx="15.1" cy="11.9" r=".65" fill="currentColor" />
+  </svg>
+)}
