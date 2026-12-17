@@ -2,7 +2,7 @@
 
 The landing site for **Waraq** — a mushaf-first Quran reader for Android and iOS.
 
-Live at [waraq.pdyq.fyi](https://waraq.pdyq.fyi) (Cloudflare Pages, planned).
+Live at [waraq.pdyq.fyi](https://waraq.pdyq.fyi). Deployed to GitHub Pages from `main` via `.github/workflows/deploy.yml`; the custom domain is set with `public/CNAME`.
 
 ## What is here
 
@@ -124,7 +124,7 @@ app in its Daylight theme). When other captures are available, add them under
 
 ## Replacing app screenshots
 
-`public/screens/*.webp` are 900×1950 crops of Android emulator captures from Waraq 0.1.1:
+`public/screens/*.webp` are 900×1950 crops of Android emulator captures from the Waraq Android beta:
 
 - the Android status-bar strip was painted over so the website's fake `9:41` status bar is
   the only one visible;
@@ -152,18 +152,37 @@ const privacy = 'https://waraq-qf.pdyq.fyi/privacy';
 ```
 
 The download buttons point at the GitHub Releases page so they keep working as new betas are
-tagged. The `v0.1.1 beta` label lives in the hero kicker.
+tagged. The `v0.2.0 beta` label lives in the hero kicker.
 
-## Deploy (Cloudflare Pages)
+## Deploy (GitHub Pages)
 
-- **Framework preset:** Astro
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Node version:** 22 (set `NODE_VERSION=22` if needed)
-- **Custom domain:** `waraq.pdyq.fyi`
+The site deploys automatically from `main`:
 
-`public/_headers` sets basic security headers and long-lived caching for hashed assets.
-`astro.config.mjs` sets `site: 'https://waraq.pdyq.fyi'`, used for social meta tags.
+- `.github/workflows/deploy.yml` builds with Node 22 (`npm ci`, `npm run build`) and publishes
+  `dist/` with `actions/deploy-pages`.
+- In the GitHub repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- `public/CNAME` contains `waraq.pdyq.fyi`, which Astro copies to `dist/CNAME`.
+- `public/_headers` sets basic security headers and long-lived caching for hashed assets.
+  GitHub Pages does not apply `_headers`; it is there for a future Cloudflare Pages setup.
+- `astro.config.mjs` sets `site: 'https://waraq.pdyq.fyi'`, used for social meta tags.
+
+### Custom domain with Cloudflare DNS
+
+1. In the Cloudflare dashboard for `pdyq.fyi`, open **DNS → Records** and add:
+   - **Type:** `CNAME`
+   - **Name:** `waraq`
+   - **Target:** `pdyq.github.io`
+   - **Proxy status:** **DNS only** (grey cloud). GitHub Pages needs a direct DNS record to
+     issue its HTTPS certificate.
+2. In `pdyq/waraq-site` on GitHub: **Settings → Pages → Custom domain**, confirm
+   `waraq.pdyq.fyi`, then enable **Enforce HTTPS** once the DNS check passes.
+3. Wait for the `Deploy to GitHub Pages` workflow to finish; DNS usually propagates within a
+   few minutes.
+
+If you would rather host on **Cloudflare Pages** instead, create a Pages project from
+`pdyq/waraq-site` with build command `npm run build`, output directory `dist`, then add
+`waraq.pdyq.fyi` as a custom domain and point Cloudflare DNS at the Pages project (remove
+`public/CNAME` so GitHub Pages does not also claim the domain).
 
 ## Licenses and credits
 
