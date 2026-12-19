@@ -152,7 +152,7 @@ const privacy = 'https://waraq-qf.pdyq.fyi/privacy';
 ```
 
 The download buttons point at the GitHub Releases page so they keep working as new betas are
-tagged. The `v0.2.0 beta` label lives in the hero kicker.
+tagged. The `v0.3.0 beta` label lives in the hero kicker.
 
 ## Deploy (GitHub Pages)
 
